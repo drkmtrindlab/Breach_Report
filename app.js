@@ -23,33 +23,43 @@ function saveSheets(d){return new Promise((resolve,reject)=>{let done=false;cons
 async function save(){const d=read();if(!d.recordId){d.recordId=crypto.randomUUID?.()||String(Date.now());$("recordId").value=d.recordId}localSave(d);try{await saveSheets(d);say("Saved on this device and Google Sheets.")}catch(e){say("Saved on this device. Sheets sync: "+e.message)}renderHistory()}
 function addField(grid,label,value,wide=false){const box=document.createElement("div");box.className="pr-field"+(wide?" wide":"");const l=document.createElement("div"),v=document.createElement("div");l.className="pr-label";l.textContent=label;l.textContent=label;v.className="pr-value";v.textContent=value||"Not recorded";box.append(l,v);grid.append(box)}
 function printReport(){
- const d=read(),root=$("printReport");root.replaceChildren();
- const esc=s=>String(s??"").trim()||"";
- const head=document.createElement("div");head.className="pr-head";head.innerHTML="<h1>BREACH REPORT</h1>";root.append(head);
- const meta=document.createElement("table");meta.className="paper-table print-paper-table";
- const metaRows=[
- [["SHOT NUMBER",d.reportNumber],["DATE BUILT",d.dateBuilt],["DATE USED",d.dateUsed]],
- [["LOCATION OF CHARGE USED",d.location]],
- [["NAME OF CHARGE",d.buildName],["TEAM/NAME",d.team]],
- [["WEATHER",d.weather],["PHOTOS",d.photos?"YES":(d.photosNo?"NO":"")],["VIDEO",d.video?"YES":(d.videoNo?"NO":"")]],
- [["DAY / NIGHT",d.visibility],["TYPE OF CHARGE",d.chargeType]],
- [["FIRING SYSTEM USED",d.firingSystem]],
- [["CONSTRUCTION MATERIAL",d.constructionMaterial]],
- [["METHOD OF ATTACHMENT",d.attachmentMethod]],
- [["TARGET DESCRIPTION",d.objective]],
- [["PLACEMENT",d.placement]]
- ];
- metaRows.forEach(row=>{const tr=document.createElement("tr");row.forEach(([label,value])=>{const th=document.createElement("th"),td=document.createElement("td");th.textContent=label+":";td.textContent=esc(value);tr.append(th,td)});meta.append(tr)});root.append(meta);
- function addTable(title,headers,rows){const cap=document.createElement("div");cap.className="table-caption";cap.textContent=title;root.append(cap);const table=document.createElement("table");table.className="paper-table records-table print-paper-table";const hr=document.createElement("tr");headers.forEach(h=>{const th=document.createElement("th");th.textContent=h;hr.append(th)});table.append(hr);rows.forEach(row=>{const tr=document.createElement("tr");row.forEach(value=>{const td=document.createElement("td");td.textContent=esc(value);tr.append(td)});table.append(tr)});root.append(table)}
- const exp=Array.from({length:8},(_,i)=>["Type","Amount","ActualGrain","RE","NEW","TNTEquiv"].map(k=>d["exp"+k+(i+1)]));
- addTable("LIST OF ALL EXPLOSIVES USED IN CHARGE (including firing system components)",["TYPE","AMOUNT","ACTUAL GRAIN","RE","N.E.W.","TNT EQUIV."],exp);
- const metric=Array.from({length:6},(_,i)=>["Size","Grams","Factor","ActualGrains","RE","NEW"].map(k=>d["metric"+k+(i+1)]));
- addTable("CALCULATING METRIC EXPLOSIVES - PRIMASHEET OR SLIP ON BOOSTERS",["SIZE (L × W × H)","GRAMS","15.4","ACTUAL GRAINS","RE","N.E.W. / TNT EQUIV."],metric);
- const results=[["TNT equivalent",d.tntRecord,d.tntUnit,d.tntNotes],["NEW",d.newRecord,d.newUnit,d.newNotes],["TNT actual",d.actualTntRecord,d.actualTntUnit,d.actualTntNotes],["Safe stacking distance",d.distanceRecord,d.distanceUnit,d.distanceNotes],["Internal pressure",d.pressureRecord,d.pressureUnit,d.pressureNotes]];
- addTable("MANUAL ENTRY — RECORDED TECHNICAL VALUES",["ITEM","RECORDED VALUE","UNIT","NOTES"],results);
- addTable("RESULT / RECOMMENDATION",["RESULT","RECOMMENDATION"],[[d.incidentSummary,d.recommendations]]);
- const completed=document.createElement("p");completed.textContent="COMPLETED BY: "+esc(d.preparedBy);root.append(completed);
- if(attachedPhotos.length){const ps=document.createElement("section");ps.className="pr-section photo-print-section";const ph=document.createElement("h2");ph.textContent="PHOTOGRAPHS";ps.append(ph);const pg=document.createElement("div");pg.className="photo-print-grid";attachedPhotos.forEach(p=>{const figure=document.createElement("figure"),img=document.createElement("img"),cap=document.createElement("figcaption");img.src=p.data;img.alt=p.caption||p.name;cap.textContent=p.caption||p.name;figure.append(img,cap);pg.append(figure)});ps.append(pg);root.append(ps)}
+ const root=$("printReport");
+ root.replaceChildren();
+ const clone=form.cloneNode(true);
+ clone.removeAttribute("id");
+ clone.classList.add("print-clone");
+ const originals=[...form.querySelectorAll("input,select,textarea")];
+ const copies=[...clone.querySelectorAll("input,select,textarea")];
+ originals.forEach((source,i)=>{
+   const target=copies[i];
+   if(!target)return;
+   if(source.type==="hidden"){target.remove();return}
+   const label=source.closest("label");
+   if(source.type==="checkbox"||source.type==="radio"){
+     const mark=document.createElement("span");
+     mark.className="print-choice";
+     mark.textContent=(source.checked?"☑ ":"☐ ")+(label?label.textContent.replace(/\\s+/g," ").trim().replace(/^(☑|☐)\\s*/,"").replace(/^YES$|^NO$|^DAY$|^NIGHT$|^PUSH$|^CUT$|^BLAST$/,"$&"):source.value);
+     target.replaceWith(mark);
+   }else{
+     const value=document.createElement("span");
+     value.className="print-value";
+     value.textContent=source.tagName==="SELECT"?(source.selectedOptions[0]?.textContent||""):source.value;
+     target.replaceWith(value);
+   }
+ });
+ clone.querySelectorAll(".photo-attachments,.paper-actions,.no-print").forEach(el=>el.remove());
+ root.append(clone);
+ if(attachedPhotos.length){
+   const ps=document.createElement("section");ps.className="photo-print-section";
+   const h=document.createElement("div");h.className="table-caption";h.textContent="PHOTOGRAPHS";ps.append(h);
+   const pg=document.createElement("div");pg.className="photo-print-grid";
+   attachedPhotos.forEach(p=>{
+     const figure=document.createElement("figure"),img=document.createElement("img"),cap=document.createElement("figcaption");
+     img.src=p.data;img.alt=p.caption||p.name;cap.textContent=p.caption||p.name;
+     figure.append(img,cap);pg.append(figure);
+   });
+   ps.append(pg);root.append(ps);
+ }
  window.print();
 }
 $("saveButton").onclick=save;$("printButton").onclick=printReport;$("printButtonBottom").onclick=printReport;$("newReportButton").onclick=()=>{fill();say("New report started.")};$("historySearch").oninput=renderHistory;$("photoFiles").onchange=e=>addPhotos([...e.target.files]);form.addEventListener("input",()=>{validate();clearTimeout(window.autoSaveTimer);window.autoSaveTimer=setTimeout(()=>{const d=read();if(d.reportNumber||d.location||d.incidentSummary){if(!d.recordId){d.recordId="draft-"+Date.now();$("recordId").value=d.recordId}localSave(d);say("Draft saved on this device.")}},700)});form.addEventListener("change",validate);
