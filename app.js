@@ -48,17 +48,15 @@ function printReport(){
  if(technicalCaption){
    const group=document.createElement("section");
    group.className="print-technical-group";
+   const parent=technicalCaption.parentNode;
+   parent.insertBefore(group,technicalCaption);
    let node=technicalCaption;
-   const closing=[];
    while(node){
      const next=node.nextElementSibling;
      group.append(node);
-     if(node.classList && node.classList.contains("paper-field")){
-       if(node.querySelector('[name="preparedBy"]')) break;
-     }
+     if(node.classList && node.classList.contains("paper-field") && node.querySelector('[name="preparedBy"]')) break;
      node=next;
    }
-   technicalCaption.parentNode.insertBefore(group,technicalCaption);
  }
  root.append(clone);
  if(attachedPhotos.length){
