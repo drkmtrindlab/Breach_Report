@@ -9,7 +9,39 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=39">
-
+  <style>
+    .utility-calc-section .row {
+      background: #f8f8f8;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      border: 1px solid #ddd;
+    }
+    .utility-calc-section .intermediates {
+      font-size: 12px;
+      color: #333;
+      margin-top: 4px;
+    }
+    .utility-calc-section .btn-danger {
+      background: #f44336;
+      color: white;
+      border: none;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    .utility-calc-section .btn-secondary {
+      background: #e0e0e0;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 4px;
+      font-size: 13px;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+  </style>
 </head>
 <body>
 
@@ -398,45 +430,103 @@
       </div>
     </form>
 
-    <!-- MEASUREMENT TOOLS PANEL -->
-    <aside class="calculator-panel no-print" id="calculatorPanel" aria-label="Measurement tools">
+    <!-- ADVANCED EXPLOSIVES CALCULATOR PANEL -->
+    <aside class="calculator-panel no-print" id="calculatorPanel" aria-label="Explosive calculator">
       <button type="button" class="calculator-drag-handle" id="calculatorDragHandle" aria-label="Pull down to close calculator"><span></span></button>
       <button type="button" class="calculator-tab" id="calculatorToggle" aria-expanded="false" aria-controls="calculatorContent">
         Calculator <span aria-hidden="true">‹</span>
       </button>
+
       <div id="calculatorContent" class="calculator-content">
         <div class="calculator-head">
-          <div><span class="eyebrow">QUICK TOOLS</span><h2>Measurement Calculator</h2></div>
-        </div>
-        <section class="utility-calc-section">
-          <h3>Room Volume</h3>
-          <p class="utility-calc-note">Enter the room dimensions in feet.</p>
-          <div class="utility-calc-fields">
-            <label>Length (ft)<input id="roomLength" type="number" min="0" step="any" inputmode="decimal" placeholder="Length"></label>
-            <label>Width (ft)<input id="roomWidth" type="number" min="0" step="any" inputmode="decimal" placeholder="Width"></label>
-            <label>Height (ft)<input id="roomHeight" type="number" min="0" step="any" inputmode="decimal" placeholder="Height"></label>
+          <div>
+            <span class="eyebrow">QUICK TOOLS</span>
+            <h2>Explosive Calculator</h2>
           </div>
-          <div class="utility-calc-result">Room volume <strong id="volumeResult">—</strong> <span>cubic feet</span></div>
-        </section>
+        </div>
+
         <section class="utility-calc-section">
-          <h3>Feet ↔ Inches Converter</h3>
-          <p class="utility-calc-note">Enter a measurement and choose its current unit.</p>
-          <label>Measurement
-            <input id="measurementValue" type="number" step="any" inputmode="decimal" placeholder="Enter a value">
-          </label>
-          <label>Current unit
-            <select id="measurementUnit">
-              <option value="feet">Feet</option>
-              <option value="inches">Inches</option>
+          <h3>1. Detonating Cord / Linear</h3>
+          <p class="utility-calc-note">Grain loading × length → Actual Grains → NEW (×1.66)</p>
+          <div id="detcordRows"></div>
+          <button type="button" class="btn-secondary" onclick="addDetcordRow()">+ Add Amount</button>
+          <div class="utility-calc-result">
+            Detcord NEW Sum: <strong id="detcordSum">0.0000</strong> lb TNT
+          </div>
+        </section>
+
+        <section class="utility-calc-section">
+          <h3>2. Metric (Primasheet / Sheet)</h3>
+          <p class="utility-calc-note">L × W × gm/in² → Grams → Actual Grains (×15.432) → NEW (×1.66)</p>
+          <div id="metricRows"></div>
+          <button type="button" class="btn-secondary" onclick="addMetricRow()">+ Add Metric Charge</button>
+          <div class="utility-calc-result">
+            Metric NEW Sum: <strong id="metricSum">0.0000</strong> lb TNT
+          </div>
+        </section>
+
+        <section class="utility-calc-section">
+          <h3>3. Total NEW</h3>
+          <div class="utility-calc-result">
+            Total NEW: <strong id="totalNewLbs">0.0000</strong> lb TNT
+          </div>
+          <div class="utility-calc-result">
+            Total NEW: <strong id="totalNewOz">0.00</strong> oz TNT
+          </div>
+          <div class="utility-calc-result">
+            Total NEW Grains: <strong id="totalNewGrains">0.00</strong>
+          </div>
+        </section>
+
+        <section class="utility-calc-section">
+          <h3>4. Minimum Safe Distance (MSD)</h3>
+          <label>K-Factor
+            <select id="kFactor" onchange="calculateAll()">
+              <option value="18">K18 (≈ 4 psi)</option>
+              <option value="24">K24</option>
+              <option value="30" selected>K30 (≈ 1.7 psi)</option>
+              <option value="40">K40</option>
+              <option value="50">K50</option>
             </select>
           </label>
-          <div class="utility-calc-result">Converted value <strong id="measurementResult">—</strong> <span id="measurementUnitResult"></span></div>
+          <div class="utility-calc-result">
+            MSD <strong id="msdResult">—</strong> feet
+          </div>
         </section>
-        <p class="calculator-note">These tools perform basic measurements only. Values are not automatically added to reports.</p>
+
+        <section class="utility-calc-section">
+          <h3>5. Room Volume</h3>
+          <div class="utility-calc-fields">
+            <label>Length (ft)<input id="roomLength" type="number" step="any" oninput="calculateAll()"></label>
+            <label>Width (ft)<input id="roomWidth" type="number" step="any" oninput="calculateAll()"></label>
+            <label>Height (ft)<input id="roomHeight" type="number" step="any" oninput="calculateAll()"></label>
+          </div>
+          <div class="utility-calc-result">
+            Volume <strong id="volumeResult">—</strong> cu. ft.
+          </div>
+        </section>
+
+        <section class="utility-calc-section">
+          <h3>6. Internal Overpressure (PSI)</h3>
+          <div class="utility-calc-result" id="psiBox">
+            Internal PSI: <strong id="psiResult">—</strong> psi
+            <div id="psiStatus" style="margin-top:6px; font-weight:bold;"></div>
+          </div>
+          <p class="utility-calc-note">PSI = 2410 × (Total NEW ÷ Volume)<sup>0.72</sup></p>
+          <p class="utility-calc-note">
+            <strong>Thresholds (screening):</strong><br>
+            &lt; 1 psi — Low<br>
+            1–2.3 psi — Caution (DESR ~2.3 psi)<br>
+            2.3–4 psi — Elevated (BOP concern)<br>
+            &gt; 4 psi — High Risk
+          </p>
+        </section>
+
+        <p class="calculator-note">Values are calculated live. They are not automatically added to the report.</p>
       </div>
     </aside>
 
-    <!-- FORMULA REFERENCE PANEL (unchanged) -->
+    <!-- FORMULA REFERENCE PANEL -->
     <aside class="formula-panel no-print" id="formulaPanel" aria-label="Formula reference">
       <button type="button" class="formula-tab" id="formulaToggle" aria-expanded="false" aria-controls="formulaContent">
         Formula Reference <span aria-hidden="true">›</span>
@@ -535,6 +625,193 @@
 </form>
 
 <script src="app.js?v=23"></script>
+
+<!-- Advanced Calculator Logic -->
+<script>
+  const RE_FACTOR = 1.66;
+  const GRAINS_PER_GRAM = 15.432358;
+  const GRAINS_PER_LB = 7000;
+
+  function addDetcordRow() {
+    const container = document.getElementById("detcordRows");
+    const row = document.createElement("div");
+    row.className = "row";
+    row.innerHTML = `
+      <label>Grain Type
+        <select class="grainType" onchange="calculateAll()">
+          <option value="14">14 gr/ft (CAP-style)</option>
+          <option value="18">18 grains</option>
+          <option value="25">25 grains</option>
+          <option value="50" selected>50 grains</option>
+          <option value="100">100 grains</option>
+        </select>
+      </label>
+      <label>Length
+        <input type="number" class="lengthValue" step="any" placeholder="Length" oninput="calculateAll()">
+      </label>
+      <label>Unit
+        <select class="lengthUnit" onchange="calculateAll()">
+          <option value="feet">Feet</option>
+          <option value="inches">Inches</option>
+        </select>
+      </label>
+      <div class="intermediates">Actual Grains: <strong class="rowActual">0.00</strong> | NEW Grains: <strong class="rowNewGrains">0.00</strong></div>
+      <div>NEW this Amount: <strong class="rowNew">0.0000</strong> lb</div>
+      <button type="button" class="btn-danger" onclick="this.parentElement.remove(); calculateAll();">Remove</button>
+    `;
+    container.appendChild(row);
+    calculateAll();
+  }
+
+  function addMetricRow() {
+    const container = document.getElementById("metricRows");
+    const row = document.createElement("div");
+    row.className = "row";
+    row.innerHTML = `
+      <label>Length (in)
+        <input type="number" class="metricL" step="any" placeholder="L" oninput="calculateAll()">
+      </label>
+      <label>Width (in)
+        <input type="number" class="metricW" step="any" placeholder="W" oninput="calculateAll()">
+      </label>
+      <label>Thickness (gm/in²)
+        <select class="metricThick" onchange="calculateAll()">
+          <option value="1">C1 (1 gm/in²)</option>
+          <option value="1.5">1.5</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+        </select>
+      </label>
+      <div class="intermediates">Grams: <strong class="rowGrams">0.00</strong> | Actual Grains: <strong class="rowActual">0.00</strong> | NEW Grains: <strong class="rowNewGrains">0.00</strong></div>
+      <div>NEW this charge: <strong class="rowNew">0.0000</strong> lb</div>
+      <button type="button" class="btn-danger" onclick="this.parentElement.remove(); calculateAll();">Remove</button>
+    `;
+    container.appendChild(row);
+    calculateAll();
+  }
+
+  function calculateAll() {
+    let detcordTotal = 0;
+    let metricTotal = 0;
+    let totalNewGrains = 0;
+
+    document.querySelectorAll("#detcordRows .row").forEach(row => {
+      const grainsPerFt = parseFloat(row.querySelector(".grainType").value);
+      let length = parseFloat(row.querySelector(".lengthValue").value);
+      const unit = row.querySelector(".lengthUnit").value;
+      let actualGrains = 0;
+      let newGrains = 0;
+      let rowNew = 0;
+      if (!isNaN(grainsPerFt) && !isNaN(length) && length > 0) {
+        if (unit === "inches") length = length / 12;
+        actualGrains = grainsPerFt * length;
+        newGrains = actualGrains * RE_FACTOR;
+        rowNew = newGrains / GRAINS_PER_LB;
+      }
+      row.querySelector(".rowActual").textContent = actualGrains.toFixed(2);
+      row.querySelector(".rowNewGrains").textContent = newGrains.toFixed(2);
+      row.querySelector(".rowNew").textContent = rowNew.toFixed(4);
+      detcordTotal += rowNew;
+      totalNewGrains += newGrains;
+    });
+
+    document.querySelectorAll("#metricRows .row").forEach(row => {
+      const L = parseFloat(row.querySelector(".metricL").value);
+      const W = parseFloat(row.querySelector(".metricW").value);
+      const thick = parseFloat(row.querySelector(".metricThick").value);
+      let grams = 0;
+      let actualGrains = 0;
+      let newGrains = 0;
+      let rowNew = 0;
+      if (!isNaN(L) && !isNaN(W) && !isNaN(thick) && L > 0 && W > 0) {
+        grams = L * W * thick;
+        actualGrains = grams * GRAINS_PER_GRAM;
+        newGrains = actualGrains * RE_FACTOR;
+        rowNew = newGrains / GRAINS_PER_LB;
+      }
+      row.querySelector(".rowGrams").textContent = grams.toFixed(2);
+      row.querySelector(".rowActual").textContent = actualGrains.toFixed(2);
+      row.querySelector(".rowNewGrains").textContent = newGrains.toFixed(2);
+      row.querySelector(".rowNew").textContent = rowNew.toFixed(4);
+      metricTotal += rowNew;
+      totalNewGrains += newGrains;
+    });
+
+    document.getElementById("detcordSum").textContent = detcordTotal.toFixed(4);
+    document.getElementById("metricSum").textContent = metricTotal.toFixed(4);
+
+    const totalNew = detcordTotal + metricTotal;
+    document.getElementById("totalNewLbs").textContent = totalNew.toFixed(4);
+    document.getElementById("totalNewOz").textContent = (totalNew * 16).toFixed(2);
+    document.getElementById("totalNewGrains").textContent = totalNewGrains.toFixed(2);
+
+    const K = parseFloat(document.getElementById("kFactor").value);
+    document.getElementById("msdResult").textContent = totalNew > 0 ? (K * Math.cbrt(totalNew)).toFixed(2) : "—";
+
+    const roomL = parseFloat(document.getElementById("roomLength").value);
+    const roomW = parseFloat(document.getElementById("roomWidth").value);
+    const roomH = parseFloat(document.getElementById("roomHeight").value);
+    let volume = null;
+    if (!isNaN(roomL) && !isNaN(roomW) && !isNaN(roomH) && roomL > 0 && roomW > 0 && roomH > 0) {
+      volume = roomL * roomW * roomH;
+      document.getElementById("volumeResult").textContent = volume.toFixed(2);
+    } else {
+      document.getElementById("volumeResult").textContent = "—";
+    }
+
+    const psiBox = document.getElementById("psiBox");
+    const psiStatus = document.getElementById("psiStatus");
+    if (totalNew > 0 && volume > 0) {
+      const psi = 2410 * Math.pow(totalNew / volume, 0.72);
+      document.getElementById("psiResult").textContent = psi.toFixed(2);
+      if (psi < 1) {
+        psiBox.style.background = "#e8f5e9";
+        psiBox.style.borderLeftColor = "#4caf50";
+        psiStatus.textContent = "Status: Low";
+        psiStatus.style.color = "#2e7d32";
+      } else if (psi < 2.3) {
+        psiBox.style.background = "#fff8e1";
+        psiBox.style.borderLeftColor = "#ffc107";
+        psiStatus.textContent = "Status: Caution (near 2.3 psi)";
+        psiStatus.style.color = "#f57f17";
+      } else if (psi < 4) {
+        psiBox.style.background = "#fff3e0";
+        psiBox.style.borderLeftColor = "#ff9800";
+        psiStatus.textContent = "Status: Elevated (BOP concern)";
+        psiStatus.style.color = "#e65100";
+      } else {
+        psiBox.style.background = "#ffebee";
+        psiBox.style.borderLeftColor = "#f44336";
+        psiStatus.textContent = "Status: High Risk (>4 psi)";
+        psiStatus.style.color = "#c62828";
+      }
+    } else {
+      document.getElementById("psiResult").textContent = "—";
+      if (psiBox) {
+        psiBox.style.background = "";
+        psiBox.style.borderLeftColor = "";
+      }
+      if (psiStatus) psiStatus.textContent = "";
+    }
+  }
+
+  // Initialize with one row of each
+  addDetcordRow();
+  addMetricRow();
+</script>
+
+<!-- Service Worker Registration -->
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./service-worker.js')
+        .then(() => console.log('Service worker registered'))
+        .catch(err => console.log('SW registration failed:', err));
+    });
+  }
+</script>
 
 </body>
 </html>
