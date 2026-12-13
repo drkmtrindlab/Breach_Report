@@ -252,26 +252,25 @@
   .photo-print-section{break-before:page!important;page-break-before:always!important}
 }
 
-/* Final print fit adjustment: scale the print-only form, not the live form */
+
+/* Fine print fit: retain normal readable scale and reclaim only a little height */
 @media print{
-  @page{size:letter portrait;margin:.18in}
+  @page{size:letter portrait;margin:.16in}
   .print-clone{
-    zoom:.88!important;
-    width:113.64%!important;
+    zoom:1!important;
+    width:100%!important;
     max-width:none!important;
     break-inside:avoid!important;
     page-break-inside:avoid!important;
   }
-  .print-clone .paper-field:last-of-type{
-    break-inside:avoid!important;
-    page-break-inside:avoid!important;
-  }
-  .print-clone .paper-field{
-    margin-top:0!important;
-    margin-bottom:0!important;
-  }
-  .print-clone .paper-field textarea{
-    min-height:18px!important;
-    height:18px!important;
-  }
+  .print-clone .paper-table th,
+  .print-clone .paper-table td{padding:1px 3px!important}
+  .print-clone .paper-table td{height:14px!important}
+  .print-clone .paper-table input:not([type="checkbox"]):not([type="radio"]),
+  .print-clone .paper-table select{height:12px!important;line-height:1!important}
+  .print-clone .table-caption{padding:1px 3px!important}
+  .print-clone .paper-field label{padding:1px 4px!important}
+  .print-clone .paper-field input,
+  .print-clone .paper-field textarea{min-height:15px!important;height:15px!important;padding:1px 3px!important}
+  .print-clone .paper-field textarea{height:18px!important;min-height:18px!important}
 }
