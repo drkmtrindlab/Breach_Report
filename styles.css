@@ -453,3 +453,11 @@
 
 /* Highlight the cube-root key */
 .calculator-keys button[data-calc="cbrt("]{background:#f4d35e!important;border-color:#d5ad28!important;color:#3b3215!important}
+
+/* Mobile calculator pull-down close handle */
+.calculator-drag-handle{display:none}
+@media(max-width:560px){
+ .calculator-drag-handle{display:flex;position:absolute;z-index:2;top:0;left:0;width:100%;height:34px;align-items:center;justify-content:center;border:0;background:transparent;cursor:grab;touch-action:none}
+ .calculator-drag-handle span{display:block;width:42px;height:5px;border-radius:5px;background:#aebbc4}
+ .calculator-panel.is-dragging{transition:none!important}
+}
