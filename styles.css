@@ -374,3 +374,36 @@
  .formula-panel{top:105px;width:min(290px,calc(100vw - 8px));padding:9px 9px 9px 34px;max-height:calc(100vh - 120px)}
  .formula-tab{width:22px;min-height:98px}
 }
+
+
+/* Phone layout: move both tools to a compact bottom dock, away from report fields */
+@media(max-width:560px){
+ .calculator-panel{
+  top:auto!important;bottom:10px!important;right:8px!important;left:auto!important;
+  width:min(158px,46vw)!important;max-height:68vh;overflow:auto;
+  padding:40px 9px 9px!important;border-radius:12px!important;
+  transform:translateY(calc(100% - 36px))!important;
+ }
+ .calculator-panel.is-open{transform:translateY(0)!important}
+ .calculator-tab{
+  position:absolute!important;left:8px!important;right:auto!important;top:6px!important;
+  width:auto!important;min-width:calc(100% - 16px);height:25px!important;min-height:25px!important;
+  writing-mode:horizontal-tb!important;transform:none!important;border-radius:7px!important;
+  flex-direction:row!important;font-size:10px!important;padding:3px 7px!important;
+ }
+ .calculator-panel.is-open .calculator-tab span{transform:none!important}
+ .formula-panel{
+  top:auto!important;bottom:10px!important;left:8px!important;right:auto!important;
+  width:min(178px,50vw)!important;max-height:68vh!important;overflow:auto;
+  padding:40px 9px 9px!important;border-radius:12px!important;
+  transform:translateY(calc(100% - 36px))!important;
+ }
+ .formula-panel.is-open{transform:translateY(0)!important}
+ .formula-tab{
+  position:absolute!important;left:8px!important;right:auto!important;top:6px!important;
+  width:auto!important;min-width:calc(100% - 16px);height:25px!important;min-height:25px!important;
+  writing-mode:horizontal-tb!important;transform:none!important;border-radius:7px!important;
+  flex-direction:row!important;font-size:10px!important;padding:3px 7px!important;
+ }
+ .formula-panel.is-open .formula-tab span{transform:none!important}
+}
