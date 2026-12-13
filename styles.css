@@ -251,3 +251,27 @@
   .print-clone .paper-actions,.print-clone .photo-attachments{display:none!important}
   .photo-print-section{break-before:page!important;page-break-before:always!important}
 }
+
+/* Final print fit adjustment: scale the print-only form, not the live form */
+@media print{
+  @page{size:letter portrait;margin:.18in}
+  .print-clone{
+    zoom:.88!important;
+    width:113.64%!important;
+    max-width:none!important;
+    break-inside:avoid!important;
+    page-break-inside:avoid!important;
+  }
+  .print-clone .paper-field:last-of-type{
+    break-inside:avoid!important;
+    page-break-inside:avoid!important;
+  }
+  .print-clone .paper-field{
+    margin-top:0!important;
+    margin-bottom:0!important;
+  }
+  .print-clone .paper-field textarea{
+    min-height:18px!important;
+    height:18px!important;
+  }
+}
