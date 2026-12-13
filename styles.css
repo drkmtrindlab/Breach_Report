@@ -136,3 +136,21 @@
 @media(max-width:700px){
   .paper-table td .inline-check{margin-right:7px;font-size:9px}
 }
+
+/* Printed report is a clone of the live form, preserving every table cell */
+@media print{
+  .print-report{display:block!important}
+  .print-clone{display:block!important;width:100%;max-width:none;margin:0;padding:0;border:0;box-shadow:none;border-radius:0}
+  .print-clone .paper-table{width:100%;table-layout:fixed;border-collapse:collapse}
+  .print-clone .paper-table th,.print-clone .paper-table td{border:1px solid #222!important;padding:4px 5px!important;vertical-align:middle}
+  .print-clone .paper-table th{background:#eee!important;font-size:7pt!important}
+  .print-clone .paper-table td{height:25px}
+  .print-clone .paper-table .inline-check{display:inline-flex!important;align-items:center;gap:3px;margin:0 7px 0 0;white-space:nowrap}
+  .print-clone .print-choice{display:inline-block;font:7pt Arial,sans-serif;white-space:nowrap;margin-right:5px}
+  .print-clone .print-value{display:block;min-height:12px;white-space:pre-wrap;overflow-wrap:anywhere;font:8pt Arial,sans-serif}
+  .print-clone .original-title{border:1px solid #222!important}
+  .print-clone .table-caption{border:1px solid #222!important;background:#e5e5e5!important}
+  .print-clone .paper-field{border:1px solid #222!important}
+  .print-clone .paper-field label{border-right:1px solid #222}
+  .photo-print-section{break-before:auto;margin-top:8px}
+}
