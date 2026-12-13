@@ -162,4 +162,15 @@ if(authToken){postAction("whoami").then(x=>enterWorkspace(x.user)).catch(()=>{se
  keys.addEventListener("click",e=>{const b=e.target.closest("button[data-calc]");if(b)insert(b.dataset.calc)});
  screen.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key==="="){e.preventDefault();solve()}else if(e.key==="Escape"){e.preventDefault();insert("clear")}});
  screen.addEventListener("input",()=>setMessage("Ready"));
+ const formulaSearch=$("formulaSearch"),formulaList=$("formulaList"),formulaNoResults=$("formulaNoResults");
+ if(formulaSearch&&formulaList){
+  formulaSearch.addEventListener("input",()=>{
+   const query=formulaSearch.value.trim().toLowerCase();let visible=0;
+   formulaList.querySelectorAll("article").forEach(item=>{
+    const match=!query||item.dataset.search.includes(query)||item.textContent.toLowerCase().includes(query);
+    item.hidden=!match;if(match)visible++;
+   });
+   if(formulaNoResults)formulaNoResults.hidden=visible!==0;
+  });
+ }
 })();
