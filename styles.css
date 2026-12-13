@@ -65,3 +65,28 @@
  .pr-field.wide{grid-column:1/-1}.pr-label{font-size:6.5pt;margin-bottom:2px}
  .pr-value{font-size:8pt;min-height:10px}
 }
+/* Compact report history and photo attachments */
+.compact-history{padding:7px;width:155px;position:static;box-shadow:none;border-radius:7px}
+.compact-history .side-title{font-size:10px;margin-bottom:5px}
+.compact-history .count{font-size:9px;padding:2px 5px}
+.compact-history>input{font-size:10px;padding:6px;margin-bottom:6px}
+.compact-history .history-list{max-height:125px;gap:4px}
+.compact-history .history-item{padding:5px;border-radius:5px}
+.compact-history .history-item b{font-size:10px}
+.compact-history .history-item small{font-size:8px}
+.compact-history .empty,.compact-history .side-note{font-size:8px;padding:5px;margin-top:5px}
+.photo-attachments{border:1px solid #333;padding:9px;margin-top:8px}
+.photo-head{display:flex;gap:12px;align-items:center;font-size:10px;margin-bottom:8px}
+.photo-head span{color:#555;font-size:9px}
+.photo-picker{display:inline-block;background:#eee;border:1px solid #888;padding:7px 11px;font-size:10px;cursor:pointer}
+.photo-picker input{position:absolute;left:-9999px}
+.photo-list{display:flex;flex-wrap:wrap;gap:9px;margin-top:9px}
+.photo-thumb{width:120px;border:1px solid #bbb;padding:5px;display:grid;gap:4px}
+.photo-thumb img{width:100%;height:76px;object-fit:cover}
+.photo-thumb input{width:100%;font-size:9px;padding:4px}
+.photo-thumb button{font-size:9px;padding:3px}
+.photo-print-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.photo-print-grid figure{margin:0;break-inside:avoid;border:1px solid #aaa;padding:5px}
+.photo-print-grid img{width:100%;max-height:3.6in;object-fit:contain}
+.photo-print-grid figcaption{font-size:8pt;margin-top:4px}
+@media print{.photo-attachments{display:none!important}.photo-print-grid{grid-template-columns:repeat(2,1fr)}}
