@@ -35,10 +35,10 @@ function setupInitialAdmin(){
   if(!sh){sh=ss.insertSheet(USERS_SHEET);sh.appendRow(["username","salt","passwordHash","role","active","createdAt","updatedAt"]);sh.setFrozenRows(1);sh.getRange(1,1,1,7).setFontWeight("bold").setBackground("#152536").setFontColor("#fff");}
   const found=findUser_(email);
   if(found&&found.active){ui.alert("The administrator account already exists.");return;}
-  const a=ui.prompt("Create administrator password","Enter a password with at least 12 characters. You will not be asked to confirm it.",ui.ButtonSet.OK_CANCEL);
+  const a=ui.prompt("Create administrator password","Enter a password with at least 8 characters. You will not be asked to confirm it.",ui.ButtonSet.OK_CANCEL);
   if(a.getSelectedButton()!==ui.Button.OK)return;
   const password=a.getResponseText();
-  if(password.length<12){ui.alert("Password must be at least 12 characters.");return;}
+  if(password.length<8){ui.alert("Password must be at least 8 characters.");return;}
   writeUser_(email,password,"admin",true);
   ui.alert("Administrator account created for "+email+". You can now sign in to Breach Report.");
 }
@@ -86,7 +86,7 @@ function requireAuth_(token){
 function requireAdmin_(u){if(u.role!=="admin")throw Error("Administrator access required.");}
 function tokenKey_(token){return Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,token,Utilities.Charset.UTF_8)).replace(/=+$/,"");}
 function normalizeUsername_(value){const s=String(value||"").trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s))throw Error("Enter a valid email address as the username.");return s;}
-function validatePassword_(p){if(typeof p!=="string"||p.length<12)throw Error("Passwords must be at least 12 characters.");}
+function validatePassword_(p){if(typeof p!=="string"||p.length<8)throw Error("Passwords must be at least 8 characters.");}
 function passwordHash_(password,salt){
   let value=salt+password;
   for(let i=0;i<PASSWORD_ROUNDS;i++)value=Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,value,Utilities.Charset.UTF_8));
