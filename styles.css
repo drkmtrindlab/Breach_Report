@@ -154,3 +154,73 @@
   .print-clone .paper-field label{border-right:1px solid #222}
   .photo-print-section{break-before:auto;margin-top:8px}
 }
+
+/* PDF-only: retain the cloned form's exact table geometry and print field values */
+@media print{
+  .print-report{display:block!important}
+  .print-clone{
+    display:block!important;
+    width:100%!important;
+    max-width:none!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+    background:#fff!important;
+    color:#111!important;
+  }
+  .print-clone .paper-table{
+    width:100%!important;
+    table-layout:fixed!important;
+    border-collapse:collapse!important;
+  }
+  .print-clone .paper-table th,
+  .print-clone .paper-table td,
+  .print-clone .paper-field{
+    border:1px solid #222!important;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+  .print-clone .paper-table th{background:#eee!important}
+  .print-clone .paper-table input:not([type="checkbox"]):not([type="radio"]),
+  .print-clone .paper-table select,
+  .print-clone .paper-field input,
+  .print-clone .paper-field textarea{
+    display:block!important;
+    width:100%!important;
+    min-width:0!important;
+    border:0!important;
+    outline:0!important;
+    box-shadow:none!important;
+    background:transparent!important;
+    color:#111!important;
+    font:8pt Arial,sans-serif!important;
+    padding:2px!important;
+    margin:0!important;
+    appearance:none!important;
+    -webkit-appearance:none!important;
+  }
+  .print-clone .paper-table input[type="checkbox"],
+  .print-clone .paper-table input[type="radio"]{
+    display:inline-block!important;
+    width:11px!important;
+    height:11px!important;
+    min-width:11px!important;
+    margin:0 3px 0 0!important;
+    padding:0!important;
+    vertical-align:middle!important;
+    accent-color:#111!important;
+    print-color-adjust:exact;
+  }
+  .print-clone .inline-check{
+    display:inline-flex!important;
+    align-items:center!important;
+    gap:2px!important;
+    margin:0 7px 0 0!important;
+    white-space:nowrap!important;
+  }
+  .print-clone .paper-field textarea{min-height:34px!important;resize:none!important}
+  .print-clone .paper-actions,
+  .print-clone .photo-attachments{display:none!important}
+}
