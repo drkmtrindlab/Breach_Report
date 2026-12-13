@@ -158,7 +158,7 @@
     border-radius:0!important;box-shadow:none!important;
     background:#fff!important;color:#111!important;
     font:7pt Arial,sans-serif!important;
-    break-after:page!important;page-break-after:always!important;
+    break-after:auto!important;page-break-after:auto!important;
   }
   .print-clone .original-title{
     display:block!important;margin:0!important;padding:4pt!important;
