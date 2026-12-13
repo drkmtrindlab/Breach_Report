@@ -324,3 +324,14 @@
 .calculator-panel.is-open .calculator-tab span{transform:rotate(180deg)}
 @media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)!important}.sidebar,.report{grid-column:auto!important;grid-row:auto!important}.calculator-panel{position:fixed!important;top:110px;right:0;width:min(330px,calc(100vw - 12px));max-width:none!important;justify-self:auto!important}}
 @media(max-width:560px){.calculator-panel{top:100px;padding:10px 10px 10px 46px}.calculator-tab{min-height:116px}}
+
+/* Searchable general-math formula reference */
+.formula-reference{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.formula-reference h3{font:700 12px Manrope;margin:0 0 8px;color:var(--navy)}
+.formula-reference>input{width:100%;padding:8px 9px;border:1px solid #dce4e9;border-radius:7px;font:11px "DM Sans";margin-bottom:8px}
+.formula-list{display:grid;gap:6px;max-height:260px;overflow:auto}
+.formula-list article{display:grid;grid-template-columns:1fr auto;gap:3px 8px;padding:7px 8px;border:1px solid #e7ecef;border-radius:7px;background:#fbfcfc}
+.formula-list article b{font-size:10px;color:#344554}
+.formula-list article code{font:10px ui-monospace,monospace;color:var(--green)}
+.formula-list article p{grid-column:1/-1;margin:0;color:var(--muted);font-size:9px;line-height:1.4}
+.formula-no-results{font-size:10px;color:var(--muted);margin:8px 2px}
