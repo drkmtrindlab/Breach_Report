@@ -96,6 +96,8 @@ if(authToken){postAction("whoami").then(x=>enterWorkspace(x.user)).catch(()=>{se
 /* Standalone scientific calculator — deliberately separate from report calculations. */
 (()=>{
  const screen=$("calcScreen"),expression=$("calcExpression"),message=$("calcMessage"),keys=$("calculatorKeys"),mode=$("calcMode");
+ const panel=$("calculatorPanel"),toggle=$("calculatorToggle");
+ if(panel&&toggle){toggle.addEventListener("click",()=>{const open=panel.classList.toggle("is-open");toggle.setAttribute("aria-expanded",String(open));toggle.querySelector("span").textContent=open?"›":"‹";});}
  if(!screen||!keys)return;
  let degrees=true,lastAnswer=0;
  const setMessage=t=>{message.textContent=t};
