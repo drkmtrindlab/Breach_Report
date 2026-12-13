@@ -3,6 +3,7 @@ name: Deploy production and development preview
 on:
   push:
     branches:
+      - main
       - development
   workflow_dispatch:
 
