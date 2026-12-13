@@ -98,6 +98,28 @@ if(authToken){postAction("whoami").then(x=>enterWorkspace(x.user)).catch(()=>{se
  const screen=$("calcScreen"),expression=$("calcExpression"),message=$("calcMessage"),keys=$("calculatorKeys");
  const panel=$("calculatorPanel"),toggle=$("calculatorToggle");
  if(panel&&toggle){toggle.addEventListener("click",()=>{const open=panel.classList.toggle("is-open");toggle.setAttribute("aria-expanded",String(open));toggle.querySelector("span").textContent=open?"›":"‹";});}
+ const dragHandle=$("calculatorDragHandle");
+ if(dragHandle&&panel){
+  let startY=0,dragY=0,dragging=false;
+  dragHandle.addEventListener("pointerdown",e=>{
+   if(!panel.classList.contains("is-open")||e.pointerType==="mouse")return;
+   dragging=true;startY=e.clientY;dragY=0;panel.classList.add("is-dragging");
+   dragHandle.setPointerCapture(e.pointerId);e.preventDefault();
+  });
+  dragHandle.addEventListener("pointermove",e=>{
+   if(!dragging)return;
+   dragY=Math.max(0,e.clientY-startY);
+   panel.style.transform="translateY("+dragY+"px)";
+  });
+  const finishDrag=()=>{
+   if(!dragging)return;dragging=false;panel.classList.remove("is-dragging");
+   if(dragY>85){panel.classList.remove("is-open");panel.style.transform="";toggle?.setAttribute("aria-expanded","false");}
+   else panel.style.transform="";
+   dragY=0;
+  };
+  dragHandle.addEventListener("pointerup",finishDrag);
+  dragHandle.addEventListener("pointercancel",finishDrag);
+ }
  const calcLaunch=$("calculatorLaunch"),formulaLaunch=$("formulaLaunch");
  if(calcLaunch&&panel)calcLaunch.addEventListener("click",()=>{panel.classList.toggle("is-open");formulaPanel?.classList.remove("is-open");});
 
