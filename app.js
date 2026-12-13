@@ -34,17 +34,12 @@ function printReport(){
    const target=copies[i];
    if(!target)return;
    if(source.type==="hidden"){target.remove();return}
-   const label=source.closest("label");
    if(source.type==="checkbox"||source.type==="radio"){
-     const mark=document.createElement("span");
-     mark.className="print-choice";
-     mark.textContent=(source.checked?"☑ ":"☐ ")+(label?label.textContent.replace(/\\s+/g," ").trim().replace(/^(☑|☐)\\s*/,"").replace(/^YES$|^NO$|^DAY$|^NIGHT$|^PUSH$|^CUT$|^BLAST$/,"$&"):source.value);
-     target.replaceWith(mark);
-   }else{
-     const value=document.createElement("span");
-     value.className="print-value";
-     value.textContent=source.tagName==="SELECT"?(source.selectedOptions[0]?.textContent||""):source.value;
-     target.replaceWith(value);
+     target.checked=source.checked;
+   }else if(source.tagName==="SELECT"){
+     target.value=source.value;
+   }else if(source.type!=="file"){
+     target.value=source.value;
    }
  });
  clone.querySelectorAll(".photo-attachments,.paper-actions,.no-print").forEach(el=>el.remove());
