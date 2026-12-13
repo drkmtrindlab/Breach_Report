@@ -98,8 +98,13 @@ if(authToken){postAction("whoami").then(x=>enterWorkspace(x.user)).catch(()=>{se
  const screen=$("calcScreen"),expression=$("calcExpression"),message=$("calcMessage"),keys=$("calculatorKeys");
  const panel=$("calculatorPanel"),toggle=$("calculatorToggle");
  if(panel&&toggle){toggle.addEventListener("click",()=>{const open=panel.classList.toggle("is-open");toggle.setAttribute("aria-expanded",String(open));toggle.querySelector("span").textContent=open?"›":"‹";});}
+ const calcLaunch=$("calculatorLaunch"),formulaLaunch=$("formulaLaunch");
+ if(calcLaunch&&panel)calcLaunch.addEventListener("click",()=>{panel.classList.toggle("is-open");formulaPanel?.classList.remove("is-open");});
+
  const formulaPanel=$("formulaPanel"),formulaToggle=$("formulaToggle");
  if(formulaPanel&&formulaToggle){formulaToggle.addEventListener("click",()=>{const open=formulaPanel.classList.toggle("is-open");formulaToggle.setAttribute("aria-expanded",String(open));formulaToggle.querySelector("span").textContent=open?"‹":"›";});}
+ if(formulaLaunch&&formulaPanel)formulaLaunch.addEventListener("click",()=>{formulaPanel.classList.toggle("is-open");panel?.classList.remove("is-open");});
+
  if(!screen||!keys)return;
  let lastAnswer=0;
  const setMessage=t=>{message.textContent=t};
