@@ -95,11 +95,11 @@ if(authToken){postAction("whoami").then(x=>enterWorkspace(x.user)).catch(()=>{se
 
 /* Standalone scientific calculator — deliberately separate from report calculations. */
 (()=>{
- const screen=$("calcScreen"),expression=$("calcExpression"),message=$("calcMessage"),keys=$("calculatorKeys"),mode=$("calcMode");
+ const screen=$("calcScreen"),expression=$("calcExpression"),message=$("calcMessage"),keys=$("calculatorKeys");
  const panel=$("calculatorPanel"),toggle=$("calculatorToggle");
  if(panel&&toggle){toggle.addEventListener("click",()=>{const open=panel.classList.toggle("is-open");toggle.setAttribute("aria-expanded",String(open));toggle.querySelector("span").textContent=open?"›":"‹";});}
  if(!screen||!keys)return;
- let degrees=true,lastAnswer=0;
+ let lastAnswer=0;
  const setMessage=t=>{message.textContent=t};
  function tokenize(source){
   const tokens=[];let i=0;
@@ -124,10 +124,7 @@ if(authToken){postAction("whoami").then(x=>enterWorkspace(x.user)).catch(()=>{se
     if(x.value==="pi")return Math.PI;if(x.value==="e")return Math.E;if(x.value==="ans")return lastAnswer;
     if(take()?.type!=="(")throw Error("Function needs parentheses");
     const v=add();if(take()?.type!==")")throw Error("Missing )");
-    const angle=degrees?Math.PI/180:1;
     const f={
-     sin:()=>Math.sin(v*angle),cos:()=>Math.cos(v*angle),tan:()=>Math.tan(v*angle),
-     asin:()=>Math.asin(v)/angle,acos:()=>Math.acos(v)/angle,atan:()=>Math.atan(v)/angle,
      sqrt:()=>{if(v<0)throw Error("Invalid square root");return Math.sqrt(v)},
      cbrt:()=>Math.cbrt(v),
      log:()=>{if(v<=0)throw Error("Log input must be positive");return Math.log10(v)},
@@ -163,7 +160,6 @@ if(authToken){postAction("whoami").then(x=>enterWorkspace(x.user)).catch(()=>{se
   catch(e){setMessage(e.message||"Unable to calculate")}
  }
  keys.addEventListener("click",e=>{const b=e.target.closest("button[data-calc]");if(b)insert(b.dataset.calc)});
- mode.addEventListener("click",()=>{degrees=!degrees;mode.textContent=degrees?"DEG":"RAD";mode.setAttribute("aria-label",degrees?"Angle mode degrees":"Angle mode radians");setMessage(degrees?"Degrees mode":"Radians mode")});
  screen.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key==="="){e.preventDefault();solve()}else if(e.key==="Escape"){e.preventDefault();insert("clear")}});
  screen.addEventListener("input",()=>setMessage("Ready"));
 })();
