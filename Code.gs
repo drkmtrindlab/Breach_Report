@@ -44,14 +44,15 @@ function setupInitialAdmin(){
 }
 function doGet(){return ContentService.createTextOutput("Breach Report API. Sign in through the application.").setMimeType(ContentService.MimeType.TEXT);}
 function doPost(e){
-  let out;
+  let out,p={};
   try{
-    const p=JSON.parse((e.parameter&&e.parameter.payload)||"{}");
+    p=JSON.parse((e.parameter&&e.parameter.payload)||"{}");
     out=handleAction_(p);
   }catch(err){out={ok:false,error:String(err.message||err)};}
   out.type="BREACH_REPORT_API";
+  out.requestId=String(p.requestId||"");
   const payload=JSON.stringify(out).replace(/</g,"\\u003c");
-  return HtmlService.createHtmlOutput("<script>parent.postMessage("+payload.replace(/</g,"\\u003c")+",'*');</script>");
+  return HtmlService.createHtmlOutput("<!doctype html><html><body><script>window.top.postMessage("+payload+",'*');</script></body></html>");
 }
 function handleAction_(p){
   const action=String(p.action||"");
