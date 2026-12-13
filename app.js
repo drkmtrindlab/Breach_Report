@@ -128,14 +128,12 @@ if(authToken){postAction("whoami").then(x=>enterWorkspace(x.user)).catch(()=>{se
    if(x.type==="number")return x.value;
    if(x.type==="("){const v=add();if(take()?.type!==")")throw Error("Missing )");return v}
    if(x.type==="word"){
-    if(x.value==="pi")return Math.PI;if(x.value==="e")return Math.E;if(x.value==="ans")return lastAnswer;
+    if(x.value==="ans")return lastAnswer;
     if(take()?.type!=="(")throw Error("Function needs parentheses");
     const v=add();if(take()?.type!==")")throw Error("Missing )");
     const f={
      sqrt:()=>{if(v<0)throw Error("Invalid square root");return Math.sqrt(v)},
      cbrt:()=>Math.cbrt(v),
-     log:()=>{if(v<=0)throw Error("Log input must be positive");return Math.log10(v)},
-     ln:()=>{if(v<=0)throw Error("Log input must be positive");return Math.log(v)},
      abs:()=>Math.abs(v),exp:()=>Math.exp(v)
     };
     if(!f[x.value])throw Error("Unknown function");return f[x.value]();
