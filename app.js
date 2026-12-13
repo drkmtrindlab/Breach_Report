@@ -129,6 +129,7 @@ if(authToken){postAction("whoami").then(x=>enterWorkspace(x.user)).catch(()=>{se
      sin:()=>Math.sin(v*angle),cos:()=>Math.cos(v*angle),tan:()=>Math.tan(v*angle),
      asin:()=>Math.asin(v)/angle,acos:()=>Math.acos(v)/angle,atan:()=>Math.atan(v)/angle,
      sqrt:()=>{if(v<0)throw Error("Invalid square root");return Math.sqrt(v)},
+     cbrt:()=>Math.cbrt(v),
      log:()=>{if(v<=0)throw Error("Log input must be positive");return Math.log10(v)},
      ln:()=>{if(v<=0)throw Error("Log input must be positive");return Math.log(v)},
      abs:()=>Math.abs(v),exp:()=>Math.exp(v)
