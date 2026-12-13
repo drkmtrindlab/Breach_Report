@@ -1,8 +1,9 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#152536"><meta name="description" content="Breach build and incident reporting"><title>Breach Operations Report</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=23"></head>
 <body>
-<header class="topbar no-print"><a class="brand" href="#"><span class="brand-mark">BR</span><span><b>Breach Operations</b><small>Build &amp; incident reporting</small></span></a><div class="top-actions"><span id="connectionStatus" class="status-pill">Connecting…</span><button class="btn ghost" id="installButton" hidden>Install app</button></div></header>
-<main class="page">
+<section id="loginScreen" class="login-screen"><form id="loginForm" class="login-card"><div class="login-mark">BR</div><div class="eyebrow">SECURE REPORTING WORKSPACE</div><h1>Breach Report</h1><p>Sign in with your department account to continue.</p><label for="loginUsername">Username</label><input id="loginUsername" type="text" autocomplete="username" required><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required><button class="btn primary" type="submit" id="loginSubmit">Sign in</button><div id="loginMessage" role="status" aria-live="polite"></div></form></section>
+<header id="appHeader" class="topbar no-print" hidden><a class="brand" href="#"><span class="brand-mark">BR</span><span><b>Breach Operations</b><small>Build &amp; incident reporting</small></span></a><div class="top-actions"><span id="connectionStatus" class="status-pill">Connecting…</span><button class="btn ghost" id="installButton" hidden>Install app</button></div></header>
+<main id="appMain" class="page" hidden>
 <section class="page-head no-print"><div><div class="eyebrow">REPORTING WORKSPACE</div><h1>Operations report</h1><p>Document the approved build record, event observations, outcome and review.</p></div><div class="head-actions"><button class="btn secondary" id="newReportButton">New report</button><button class="btn primary" id="printButton">Generate PDF</button></div></section>
 <section class="dashboard no-print" aria-label="Report dashboard">
  <div class="dashboard-heading"><div><div class="eyebrow">REPORT OVERVIEW</div><h2>Reporting dashboard</h2></div><span id="dashboardUpdated">Live from saved reports</span></div>
@@ -13,6 +14,7 @@
   <article class="dashboard-stat"><span>Operational</span><strong id="dashOperational">0</strong></article>
   <article class="dashboard-stat attention"><span>Needs review</span><strong id="dashPending">0</strong></article>
  </div>
+ <div id="adminPanel" class="admin-panel" hidden><div class="admin-panel-head"><div><h3>Account management</h3><p>Manage department access.</p></div><div><button type="button" class="btn secondary" id="addUserButton">Add user</button><button type="button" class="btn ghost" id="logoutButton">Sign out</button></div></div><div id="userList" class="user-list"></div></div>
  <div class="dashboard-lower">
   <div class="dashboard-panel"><h3>Reports by month</h3><div id="monthlyChart" class="monthly-chart"></div></div>
   <div class="dashboard-panel"><h3>Review status</h3><div id="reviewBreakdown" class="review-breakdown"></div></div>
@@ -78,4 +80,4 @@
 <div class="paper-field"><label for="preparedBy">COMPLETED BY:</label><input id="preparedBy" name="preparedBy" placeholder="Name / rank"></div>
 <div class="paper-actions no-print"><span id="saveMessage" aria-live="polite">Drafts save automatically on this device.</span><div><button type="button" class="btn secondary" id="saveButton">Save report</button><button type="button" class="btn primary" id="printButtonBottom">Generate PDF</button></div></div>
 </form></div></main>
-<section id="printReport" class="print-report"></section><iframe name="saveFrame" id="saveFrame" class="hidden-frame" title="Save report"></iframe><form id="transportForm" class="hidden-frame" method="post" target="saveFrame"><input name="payload" id="transportPayload"></form><script src="app.js?v=12"></script></body></html>
+<section id="printReport" class="print-report"></section><iframe name="saveFrame" id="saveFrame" class="hidden-frame" title="Save report"></iframe><form id="transportForm" class="hidden-frame" method="post" target="saveFrame"><input name="payload" id="transportPayload"></form><script src="app.js?v=13"></script></body></html>
