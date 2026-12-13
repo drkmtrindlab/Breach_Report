@@ -43,6 +43,23 @@ function printReport(){
    }
  });
  clone.querySelectorAll(".photo-attachments,.paper-actions,.no-print").forEach(el=>el.remove());
+ const captions=[...clone.querySelectorAll(".table-caption")];
+ const technicalCaption=captions.find(el=>el.textContent.includes("MANUAL ENTRY"));
+ if(technicalCaption){
+   const group=document.createElement("section");
+   group.className="print-technical-group";
+   let node=technicalCaption;
+   const closing=[];
+   while(node){
+     const next=node.nextElementSibling;
+     group.append(node);
+     if(node.classList && node.classList.contains("paper-field")){
+       if(node.querySelector('[name="preparedBy"]')) break;
+     }
+     node=next;
+   }
+   technicalCaption.parentNode.insertBefore(group,technicalCaption);
+ }
  root.append(clone);
  if(attachedPhotos.length){
    const ps=document.createElement("section");ps.className="photo-print-section";
