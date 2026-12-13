@@ -51,6 +51,7 @@ function doPost(e){
     const p=JSON.parse((e.parameter&&e.parameter.payload)||"{}");
     out=handleAction_(p);
   }catch(err){out={ok:false,error:String(err.message||err)};}
+  out.type="BREACH_REPORT_API";
   const payload=JSON.stringify(out).replace(/</g,"\\u003c");
   return HtmlService.createHtmlOutput("<script>parent.postMessage("+payload.replace(/</g,"\\u003c")+",'*');</script>");
 }
