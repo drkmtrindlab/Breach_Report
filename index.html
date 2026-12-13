@@ -1,177 +1,645 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#152536"><meta name="description" content="Breach build and incident reporting"><title>Breach Operations Report</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=38"></head>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#152536">
+  <meta name="description" content="Breach build and incident reporting">
+  <title>Breach Operations Report</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=38">
+</head>
 <body>
-<section id="loginScreen" class="login-screen"><form id="loginForm" class="login-card"><div class="login-mark">BR</div><div class="eyebrow">SECURE REPORTING WORKSPACE</div><h1>Breach Report</h1><p>Sign in with your department account to continue.</p><label for="loginUsername">Username</label><input id="loginUsername" type="text" autocomplete="username" required><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required><button class="btn primary" type="submit" id="loginSubmit">Sign in</button><div id="loginMessage" role="status" aria-live="polite"></div></form></section>
-<header id="appHeader" class="topbar no-print" hidden><a class="brand" href="#"><span class="brand-mark">BR</span><span><b>Breach Operations</b><small>Build &amp; incident reporting</small></span></a><div class="top-actions"><span id="connectionStatus" class="status-pill">Connecting…</span><button type="button" class="btn ghost" id="logoutButton">Sign out</button><button class="btn ghost" id="installButton" hidden>Install app</button></div></header>
-<main id="appMain" class="page" hidden>
-<section class="page-head no-print"><div><div class="eyebrow">REPORTING WORKSPACE</div><h1>Operations report</h1><p>Document the approved build record, event observations, outcome and review.</p></div><div class="head-actions"><button class="btn secondary" id="newReportButton">New report</button><button class="btn primary" id="printButton">Generate PDF</button><button type="button" class="btn secondary" id="formulaLaunch">Formula Reference</button><button type="button" class="btn secondary mobile-tool-launch" id="calculatorLaunch">Calculator</button></div></section>
-<section class="dashboard no-print" aria-label="Report dashboard">
- <div class="dashboard-heading"><div><div class="eyebrow">REPORT OVERVIEW</div><h2>Reporting dashboard</h2></div><span id="dashboardUpdated">Live from saved reports</span></div>
- <div class="dashboard-stats">
-  <article class="dashboard-stat"><span>Total reports</span><strong id="dashTotal">0</strong></article>
-  <article class="dashboard-stat"><span>This month</span><strong id="dashMonth">0</strong></article>
-  <article class="dashboard-stat"><span>Training</span><strong id="dashTraining">0</strong></article>
-  <article class="dashboard-stat"><span>Operational</span><strong id="dashOperational">0</strong></article>
-  <article class="dashboard-stat attention"><span>Needs review</span><strong id="dashPending">0</strong></article>
- </div>
- <div id="adminPanel" class="admin-panel" hidden><div class="admin-panel-head"><div><h3>Account management</h3><p>Manage department access.</p></div><div><button type="button" class="btn secondary" id="addUserButton">Add user</button></div></div><div id="userList" class="user-list"></div></div>
- <div class="dashboard-lower">
-  <div class="dashboard-panel"><h3>Reports by month</h3><div id="monthlyChart" class="monthly-chart"></div></div>
-  <div class="dashboard-panel"><h3>Review status</h3><div id="reviewBreakdown" class="review-breakdown"></div></div>
- </div>
+
+<section id="loginScreen" class="login-screen">
+  <form id="loginForm" class="login-card">
+    <div class="login-mark">BR</div>
+    <div class="eyebrow">SECURE REPORTING WORKSPACE</div>
+    <h1>Breach Report</h1>
+    <p>Sign in with your department account to continue.</p>
+    <label for="loginUsername">Username</label>
+    <input id="loginUsername" type="text" autocomplete="username" required>
+    <label for="loginPassword">Password</label>
+    <input id="loginPassword" type="password" autocomplete="current-password" required>
+    <button class="btn primary" type="submit" id="loginSubmit">Sign in</button>
+    <div id="loginMessage" role="status" aria-live="polite"></div>
+  </form>
 </section>
-<div class="layout">
-<aside class="sidebar no-print compact-history"><div class="side-title"><b>Report history</b><span id="reportCount" class="count">0</span></div><input id="historySearch" type="search" placeholder="Search reports…"><div id="historyList" class="history-list"><p class="empty">No reports loaded.</p></div><div class="side-note">Drafts are saved on this device. Google Sheets sync status appears above.</div></aside>
-<form id="reportForm" class="report original-report" autocomplete="on"><input type="hidden" name="recordId" id="recordId">
-<div class="record-tracking no-print">
- <label>RECORD TYPE
-  <select id="recordTypeSelect"><option value="">Select type</option><option value="Training">Training</option><option value="Operational">Operational</option></select>
- </label>
- <label>REVIEW STATUS
-  <select id="reviewStatusSelect"><option value="Pending">Needs review</option><option value="Reviewed">Reviewed</option></select>
- </label>
- <input type="hidden" name="recordType" id="recordTypeValue">
- <input type="hidden" name="reviewStatus" id="reviewStatusValue" value="Pending">
-</div>
-<div class="original-title">BREACH REPORT</div>
-<table class="paper-table top-table">
-<tr><th>SHOT NUMBER:</th><td><input name="reportNumber" required></td><th>DATE BUILT:</th><td><input name="dateBuilt" type="date" required></td><th>DATE USED:</th><td><input name="dateUsed" type="date" required></td></tr>
-<tr><th>LOCATION OF CHARGE USED:</th><td colspan="5"><input name="location" required></td></tr>
-<tr><th>NAME OF CHARGE:</th><td colspan="2"><input name="buildName"></td><th>TEAM/NAME:</th><td colspan="2"><input name="team"></td></tr>
-<tr><th>WEATHER:</th><td><input name="weather"></td><th>PHOTOS:</th><td><label class="inline-check"><input type="checkbox" name="photos"> YES</label><label class="inline-check"><input type="checkbox" name="photosNo"> NO</label></td><th>VIDEO:</th><td><label class="inline-check"><input type="checkbox" name="video"> YES</label><label class="inline-check"><input type="checkbox" name="videoNo"> NO</label></td></tr>
-<tr><th>DAY / NIGHT:</th><td><label class="inline-check"><input type="radio" name="visibility" value="DAY"> DAY</label><label class="inline-check"><input type="radio" name="visibility" value="NIGHT"> NIGHT</label></td><th>TYPE OF CHARGE:</th><td colspan="3"><label class="inline-check"><input type="radio" name="chargeType" value="PUSH"> PUSH</label><label class="inline-check"><input type="radio" name="chargeType" value="CUT"> CUT</label><label class="inline-check"><input type="radio" name="chargeType" value="BLAST"> BLAST</label></td></tr>
-<tr><th>FIRING SYSTEM USED:</th><td colspan="5"><label class="inline-check"><input type="radio" name="firingSystem" value="SINGLE DIRECT PRIME"> SINGLE DIRECT PRIME</label><label class="inline-check"><input type="radio" name="firingSystem" value="SINGLE RED DEVIL"> SINGLE RED DEVIL</label><label class="inline-check"><input type="radio" name="firingSystem" value="DUAL RED DEVIL"> DUAL RED DEVIL</label></td></tr>
-<tr><th>CONSTRUCTION MATERIAL:</th><td colspan="5"><input name="constructionMaterial"></td></tr>
-<tr><th>METHOD OF ATTACHMENT:</th><td colspan="5"><input name="attachmentMethod"></td></tr>
-<tr><th>TARGET DESCRIPTION:</th><td colspan="5"><input name="objective"></td></tr>
-<tr><th>PLACEMENT:</th><td colspan="5"><input name="placement"></td></tr>
-</table>
-<div class="table-caption">LIST OF ALL EXPLOSIVES USED IN CHARGE (including firing system components)</div>
-<table class="paper-table records-table manual-entry-table"><tr><th>TYPE</th><th>AMOUNT</th><th>ACTUAL GRAIN</th><th>RE</th><th>N.E.W.</th><th>TNT EQUIV.</th></tr>
-<tr><td><input name="expType1" aria-label="Type row 1"></td><td><input name="expAmount1" aria-label="Amount row 1"></td><td><input name="expActualGrain1" aria-label="Actual grain row 1"></td><td><input name="expRE1" aria-label="RE row 1"></td><td><input name="expNEW1" aria-label="N.E.W. row 1"></td><td><input name="expTNTEquiv1" aria-label="TNT equivalent row 1"></td></tr>
-<tr><td><input name="expType2" aria-label="Type row 2"></td><td><input name="expAmount2" aria-label="Amount row 2"></td><td><input name="expActualGrain2" aria-label="Actual grain row 2"></td><td><input name="expRE2" aria-label="RE row 2"></td><td><input name="expNEW2" aria-label="N.E.W. row 2"></td><td><input name="expTNTEquiv2" aria-label="TNT equivalent row 2"></td></tr>
-<tr><td><input name="expType3" aria-label="Type row 3"></td><td><input name="expAmount3" aria-label="Amount row 3"></td><td><input name="expActualGrain3" aria-label="Actual grain row 3"></td><td><input name="expRE3" aria-label="RE row 3"></td><td><input name="expNEW3" aria-label="N.E.W. row 3"></td><td><input name="expTNTEquiv3" aria-label="TNT equivalent row 3"></td></tr>
-<tr><td><input name="expType4" aria-label="Type row 4"></td><td><input name="expAmount4" aria-label="Amount row 4"></td><td><input name="expActualGrain4" aria-label="Actual grain row 4"></td><td><input name="expRE4" aria-label="RE row 4"></td><td><input name="expNEW4" aria-label="N.E.W. row 4"></td><td><input name="expTNTEquiv4" aria-label="TNT equivalent row 4"></td></tr>
-<tr><td><input name="expType5" aria-label="Type row 5"></td><td><input name="expAmount5" aria-label="Amount row 5"></td><td><input name="expActualGrain5" aria-label="Actual grain row 5"></td><td><input name="expRE5" aria-label="RE row 5"></td><td><input name="expNEW5" aria-label="N.E.W. row 5"></td><td><input name="expTNTEquiv5" aria-label="TNT equivalent row 5"></td></tr>
-<tr><td><input name="expType6" aria-label="Type row 6"></td><td><input name="expAmount6" aria-label="Amount row 6"></td><td><input name="expActualGrain6" aria-label="Actual grain row 6"></td><td><input name="expRE6" aria-label="RE row 6"></td><td><input name="expNEW6" aria-label="N.E.W. row 6"></td><td><input name="expTNTEquiv6" aria-label="TNT equivalent row 6"></td></tr>
 
+<header id="appHeader" class="topbar no-print" hidden>
+  <a class="brand" href="#">
+    <span class="brand-mark">BR</span>
+    <span><b>Breach Operations</b><small>Build &amp; incident reporting</small></span>
+  </a>
+  <div class="top-actions">
+    <span id="connectionStatus" class="status-pill">Connecting…</span>
+    <button type="button" class="btn ghost" id="logoutButton">Sign out</button>
+    <button class="btn ghost" id="installButton" hidden>Install app</button>
+  </div>
+</header>
 
-</table>
-<div class="table-caption">CALCULATING METRIC EXPLOSIVES - PRIMASHEET OR SLIP ON BOOSTERS</div>
-<table class="paper-table records-table manual-entry-table"><tr><th>SIZE (L × W × H)</th><th>GRAMS</th><th>15.4</th><th>ACTUAL GRAINS</th><th>RE</th><th>N.E.W. / TNT EQUIV.</th></tr>
-<tr><td><input name="metricSize1" aria-label="Size row 1"></td><td><input name="metricGrams1" aria-label="Grams row 1"></td><td><input name="metricFactor1" aria-label="15.4 row 1"></td><td><input name="metricActualGrains1" aria-label="Actual grains row 1"></td><td><input name="metricRE1" aria-label="RE row 1"></td><td><input name="metricNEW1" aria-label="N.E.W. / TNT equivalent row 1"></td></tr>
-<tr><td><input name="metricSize2" aria-label="Size row 2"></td><td><input name="metricGrams2" aria-label="Grams row 2"></td><td><input name="metricFactor2" aria-label="15.4 row 2"></td><td><input name="metricActualGrains2" aria-label="Actual grains row 2"></td><td><input name="metricRE2" aria-label="RE row 2"></td><td><input name="metricNEW2" aria-label="N.E.W. / TNT equivalent row 2"></td></tr>
-<tr><td><input name="metricSize3" aria-label="Size row 3"></td><td><input name="metricGrams3" aria-label="Grams row 3"></td><td><input name="metricFactor3" aria-label="15.4 row 3"></td><td><input name="metricActualGrains3" aria-label="Actual grains row 3"></td><td><input name="metricRE3" aria-label="RE row 3"></td><td><input name="metricNEW3" aria-label="N.E.W. / TNT equivalent row 3"></td></tr>
-<tr><td><input name="metricSize4" aria-label="Size row 4"></td><td><input name="metricGrams4" aria-label="Grams row 4"></td><td><input name="metricFactor4" aria-label="15.4 row 4"></td><td><input name="metricActualGrains4" aria-label="Actual grains row 4"></td><td><input name="metricRE4" aria-label="RE row 4"></td><td><input name="metricNEW4" aria-label="N.E.W. / TNT equivalent row 4"></td></tr>
-<tr><td><input name="metricSize5" aria-label="Size row 5"></td><td><input name="metricGrams5" aria-label="Grams row 5"></td><td><input name="metricFactor5" aria-label="15.4 row 5"></td><td><input name="metricActualGrains5" aria-label="Actual grains row 5"></td><td><input name="metricRE5" aria-label="RE row 5"></td><td><input name="metricNEW5" aria-label="N.E.W. / TNT equivalent row 5"></td></tr>
-<tr><td><input name="metricSize6" aria-label="Size row 6"></td><td><input name="metricGrams6" aria-label="Grams row 6"></td><td><input name="metricFactor6" aria-label="15.4 row 6"></td><td><input name="metricActualGrains6" aria-label="Actual grains row 6"></td><td><input name="metricRE6" aria-label="RE row 6"></td><td><input name="metricNEW6" aria-label="N.E.W. / TNT equivalent row 6"></td></tr>
-</table>
-<div class="table-caption">MANUAL ENTRY — RECORDED TECHNICAL VALUES (NO AUTOMATIC CALCULATIONS)</div>
-<table class="paper-table results-table">
-<tr><th>ITEM</th><th>RECORDED VALUE</th><th>UNIT</th><th>NOTES</th></tr>
-<tr><td>TNT equivalent</td><td><input name="tntRecord"></td><td><input name="tntUnit"></td><td><input name="tntNotes"></td></tr>
-<tr><td>NEW</td><td><input name="newRecord"></td><td><input name="newUnit"></td><td><input name="newNotes"></td></tr>
-<tr><td>TNT actual</td><td><input name="actualTntRecord"></td><td><input name="actualTntUnit"></td><td><input name="actualTntNotes"></td></tr>
-<tr><td>Safe stacking distance</td><td><input name="distanceRecord"></td><td><input name="distanceUnit"></td><td><input name="distanceNotes"></td></tr>
-<tr><td>Internal pressure</td><td><input name="pressureRecord"></td><td><input name="pressureUnit"></td><td><input name="pressureNotes"></td></tr>
-</table>
-<section class="photo-attachments no-print"><div class="photo-head"><strong>PHOTOGRAPHS</strong><span>Attach images to include them in the printed PDF.</span></div><label class="photo-picker">Add pictures<input id="photoFiles" type="file" accept="image/*" multiple></label><div id="photoList" class="photo-list"></div></section><div class="paper-field"><label for="incidentSummary">RESULT:</label><textarea id="incidentSummary" name="incidentSummary" rows="3" placeholder="Document observed result."></textarea></div>
-<div class="paper-field"><label for="recommendations">RECOMMENDATION:</label><textarea id="recommendations" name="recommendations" rows="3" placeholder="Document recommendation / follow-up."></textarea></div>
-<div class="paper-field"><label for="preparedBy">COMPLETED BY:</label><input id="preparedBy" name="preparedBy" placeholder="Name / rank"></div>
-<div class="paper-actions no-print"><span id="saveMessage" aria-live="polite">Drafts save automatically on this device.</span><div><button type="button" class="btn secondary" id="saveButton">Save report</button><button type="button" class="btn primary" id="printButtonBottom">Generate PDF</button></div></div>
+<main id="appMain" class="page" hidden>
+  <section class="page-head no-print">
+    <div>
+      <div class="eyebrow">REPORTING WORKSPACE</div>
+      <h1>Operations report</h1>
+      <p>Document the approved build record, event observations, outcome and review.</p>
+    </div>
+    <div class="head-actions">
+      <button class="btn secondary" id="newReportButton">New report</button>
+      <button class="btn primary" id="printButton">Generate PDF</button>
+      <button type="button" class="btn secondary" id="formulaLaunch">Formula Reference</button>
+      <button type="button" class="btn secondary mobile-tool-launch" id="calculatorLaunch">Calculator</button>
+    </div>
+  </section>
+
+  <section class="dashboard no-print" aria-label="Report dashboard">
+    <div class="dashboard-heading">
+      <div>
+        <div class="eyebrow">REPORT OVERVIEW</div>
+        <h2>Reporting dashboard</h2>
+      </div>
+      <span id="dashboardUpdated">Live from saved reports</span>
+    </div>
+    <div class="dashboard-stats">
+      <article class="dashboard-stat"><span>Total reports</span><strong id="dashTotal">0</strong></article>
+      <article class="dashboard-stat"><span>This month</span><strong id="dashMonth">0</strong></article>
+      <article class="dashboard-stat"><span>Training</span><strong id="dashTraining">0</strong></article>
+      <article class="dashboard-stat"><span>Operational</span><strong id="dashOperational">0</strong></article>
+      <article class="dashboard-stat attention"><span>Needs review</span><strong id="dashPending">0</strong></article>
+    </div>
+    <div id="adminPanel" class="admin-panel" hidden>
+      <div class="admin-panel-head">
+        <div>
+          <h3>Account management</h3>
+          <p>Manage department access.</p>
+        </div>
+        <div>
+          <button type="button" class="btn secondary" id="addUserButton">Add user</button>
+        </div>
+      </div>
+      <div id="userList" class="user-list"></div>
+    </div>
+    <div class="dashboard-lower">
+      <div class="dashboard-panel">
+        <h3>Reports by month</h3>
+        <div id="monthlyChart" class="monthly-chart"></div>
+      </div>
+      <div class="dashboard-panel">
+        <h3>Review status</h3>
+        <div id="reviewBreakdown" class="review-breakdown"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="layout">
+    <aside class="sidebar no-print compact-history">
+      <div class="side-title">
+        <b>Report history</b>
+        <span id="reportCount" class="count">0</span>
+      </div>
+      <input id="historySearch" type="search" placeholder="Search reports…">
+      <div id="historyList" class="history-list">
+        <p class="empty">No reports loaded.</p>
+      </div>
+      <div class="side-note">Drafts are saved on this device. Google Sheets sync status appears above.</div>
+    </aside>
+
+    <form id="reportForm" class="report original-report" autocomplete="on">
+      <input type="hidden" name="recordId" id="recordId">
+
+      <div class="record-tracking no-print">
+        <label>RECORD TYPE
+          <select id="recordTypeSelect">
+            <option value="">Select type</option>
+            <option value="Training">Training</option>
+            <option value="Operational">Operational</option>
+          </select>
+        </label>
+        <label>REVIEW STATUS
+          <select id="reviewStatusSelect">
+            <option value="Pending">Needs review</option>
+            <option value="Reviewed">Reviewed</option>
+          </select>
+        </label>
+        <input type="hidden" name="recordType" id="recordTypeValue">
+        <input type="hidden" name="reviewStatus" id="reviewStatusValue" value="Pending">
+      </div>
+
+      <div class="original-title">BREACH REPORT</div>
+
+      <table class="paper-table top-table">
+        <tr>
+          <th>SHOT NUMBER:</th>
+          <td><input name="reportNumber" required></td>
+          <th>DATE BUILT:</th>
+          <td><input name="dateBuilt" type="date" required></td>
+          <th>DATE USED:</th>
+          <td><input name="dateUsed" type="date" required></td>
+        </tr>
+        <tr>
+          <th>LOCATION OF CHARGE USED:</th>
+          <td colspan="5"><input name="location" required></td>
+        </tr>
+        <tr>
+          <th>NAME OF CHARGE:</th>
+          <td colspan="2"><input name="buildName"></td>
+          <th>TEAM/NAME:</th>
+          <td colspan="2"><input name="team"></td>
+        </tr>
+        <tr>
+          <th>WEATHER:</th>
+          <td><input name="weather"></td>
+          <th>PHOTOS:</th>
+          <td>
+            <label class="inline-check"><input type="checkbox" name="photos"> YES</label>
+            <label class="inline-check"><input type="checkbox" name="photosNo"> NO</label>
+          </td>
+          <th>VIDEO:</th>
+          <td>
+            <label class="inline-check"><input type="checkbox" name="video"> YES</label>
+            <label class="inline-check"><input type="checkbox" name="videoNo"> NO</label>
+          </td>
+        </tr>
+        <tr>
+          <th>DAY / NIGHT:</th>
+          <td>
+            <label class="inline-check"><input type="radio" name="visibility" value="DAY"> DAY</label>
+            <label class="inline-check"><input type="radio" name="visibility" value="NIGHT"> NIGHT</label>
+          </td>
+          <th>TYPE OF CHARGE:</th>
+          <td colspan="3">
+            <label class="inline-check"><input type="radio" name="chargeType" value="PUSH"> PUSH</label>
+            <label class="inline-check"><input type="radio" name="chargeType" value="CUT"> CUT</label>
+            <label class="inline-check"><input type="radio" name="chargeType" value="BLAST"> BLAST</label>
+          </td>
+        </tr>
+        <tr>
+          <th>FIRING SYSTEM USED:</th>
+          <td colspan="5">
+            <label class="inline-check"><input type="radio" name="firingSystem" value="SINGLE DIRECT PRIME"> SINGLE DIRECT PRIME</label>
+            <label class="inline-check"><input type="radio" name="firingSystem" value="SINGLE RED DEVIL"> SINGLE RED DEVIL</label>
+            <label class="inline-check"><input type="radio" name="firingSystem" value="DUAL RED DEVIL"> DUAL RED DEVIL</label>
+          </td>
+        </tr>
+        <tr>
+          <th>CONSTRUCTION MATERIAL:</th>
+          <td colspan="5"><input name="constructionMaterial"></td>
+        </tr>
+        <tr>
+          <th>METHOD OF ATTACHMENT:</th>
+          <td colspan="5"><input name="attachmentMethod"></td>
+        </tr>
+        <tr>
+          <th>TARGET DESCRIPTION:</th>
+          <td colspan="5"><input name="objective"></td>
+        </tr>
+        <tr>
+          <th>PLACEMENT:</th>
+          <td colspan="5"><input name="placement"></td>
+        </tr>
+      </table>
+
+      <div class="table-caption">LIST OF ALL EXPLOSIVES USED IN CHARGE (including firing system components)</div>
+      <table class="paper-table records-table manual-entry-table">
+        <tr>
+          <th>TYPE</th>
+          <th>AMOUNT</th>
+          <th>ACTUAL GRAIN</th>
+          <th>RE</th>
+          <th>N.E.W.</th>
+          <th>TNT EQUIV.</th>
+        </tr>
+        <tr>
+          <td><input name="expType1" aria-label="Type row 1"></td>
+          <td><input name="expAmount1" aria-label="Amount row 1"></td>
+          <td><input name="expActualGrain1" aria-label="Actual grain row 1"></td>
+          <td><input name="expRE1" aria-label="RE row 1"></td>
+          <td><input name="expNEW1" aria-label="N.E.W. row 1"></td>
+          <td><input name="expTNTEquiv1" aria-label="TNT equivalent row 1"></td>
+        </tr>
+        <tr>
+          <td><input name="expType2" aria-label="Type row 2"></td>
+          <td><input name="expAmount2" aria-label="Amount row 2"></td>
+          <td><input name="expActualGrain2" aria-label="Actual grain row 2"></td>
+          <td><input name="expRE2" aria-label="RE row 2"></td>
+          <td><input name="expNEW2" aria-label="N.E.W. row 2"></td>
+          <td><input name="expTNTEquiv2" aria-label="TNT equivalent row 2"></td>
+        </tr>
+        <tr>
+          <td><input name="expType3" aria-label="Type row 3"></td>
+          <td><input name="expAmount3" aria-label="Amount row 3"></td>
+          <td><input name="expActualGrain3" aria-label="Actual grain row 3"></td>
+          <td><input name="expRE3" aria-label="RE row 3"></td>
+          <td><input name="expNEW3" aria-label="N.E.W. row 3"></td>
+          <td><input name="expTNTEquiv3" aria-label="TNT equivalent row 3"></td>
+        </tr>
+        <tr>
+          <td><input name="expType4" aria-label="Type row 4"></td>
+          <td><input name="expAmount4" aria-label="Amount row 4"></td>
+          <td><input name="expActualGrain4" aria-label="Actual grain row 4"></td>
+          <td><input name="expRE4" aria-label="RE row 4"></td>
+          <td><input name="expNEW4" aria-label="N.E.W. row 4"></td>
+          <td><input name="expTNTEquiv4" aria-label="TNT equivalent row 4"></td>
+        </tr>
+        <tr>
+          <td><input name="expType5" aria-label="Type row 5"></td>
+          <td><input name="expAmount5" aria-label="Amount row 5"></td>
+          <td><input name="expActualGrain5" aria-label="Actual grain row 5"></td>
+          <td><input name="expRE5" aria-label="RE row 5"></td>
+          <td><input name="expNEW5" aria-label="N.E.W. row 5"></td>
+          <td><input name="expTNTEquiv5" aria-label="TNT equivalent row 5"></td>
+        </tr>
+        <tr>
+          <td><input name="expType6" aria-label="Type row 6"></td>
+          <td><input name="expAmount6" aria-label="Amount row 6"></td>
+          <td><input name="expActualGrain6" aria-label="Actual grain row 6"></td>
+          <td><input name="expRE6" aria-label="RE row 6"></td>
+          <td><input name="expNEW6" aria-label="N.E.W. row 6"></td>
+          <td><input name="expTNTEquiv6" aria-label="TNT equivalent row 6"></td>
+        </tr>
+      </table>
+
+      <div class="table-caption">CALCULATING METRIC EXPLOSIVES - PRIMASHEET OR SLIP ON BOOSTERS</div>
+      <table class="paper-table records-table manual-entry-table">
+        <tr>
+          <th>SIZE (L × W × H)</th>
+          <th>GRAMS</th>
+          <th>15.4</th>
+          <th>ACTUAL GRAINS</th>
+          <th>RE</th>
+          <th>N.E.W. / TNT EQUIV.</th>
+        </tr>
+        <tr>
+          <td><input name="metricSize1" aria-label="Size row 1"></td>
+          <td><input name="metricGrams1" aria-label="Grams row 1"></td>
+          <td><input name="metricFactor1" aria-label="15.4 row 1"></td>
+          <td><input name="metricActualGrains1" aria-label="Actual grains row 1"></td>
+          <td><input name="metricRE1" aria-label="RE row 1"></td>
+          <td><input name="metricNEW1" aria-label="N.E.W. / TNT equivalent row 1"></td>
+        </tr>
+        <tr>
+          <td><input name="metricSize2" aria-label="Size row 2"></td>
+          <td><input name="metricGrams2" aria-label="Grams row 2"></td>
+          <td><input name="metricFactor2" aria-label="15.4 row 2"></td>
+          <td><input name="metricActualGrains2" aria-label="Actual grains row 2"></td>
+          <td><input name="metricRE2" aria-label="RE row 2"></td>
+          <td><input name="metricNEW2" aria-label="N.E.W. / TNT equivalent row 2"></td>
+        </tr>
+        <tr>
+          <td><input name="metricSize3" aria-label="Size row 3"></td>
+          <td><input name="metricGrams3" aria-label="Grams row 3"></td>
+          <td><input name="metricFactor3" aria-label="15.4 row 3"></td>
+          <td><input name="metricActualGrains3" aria-label="Actual grains row 3"></td>
+          <td><input name="metricRE3" aria-label="RE row 3"></td>
+          <td><input name="metricNEW3" aria-label="N.E.W. / TNT equivalent row 3"></td>
+        </tr>
+        <tr>
+          <td><input name="metricSize4" aria-label="Size row 4"></td>
+          <td><input name="metricGrams4" aria-label="Grams row 4"></td>
+          <td><input name="metricFactor4" aria-label="15.4 row 4"></td>
+          <td><input name="metricActualGrains4" aria-label="Actual grains row 4"></td>
+          <td><input name="metricRE4" aria-label="RE row 4"></td>
+          <td><input name="metricNEW4" aria-label="N.E.W. / TNT equivalent row 4"></td>
+        </tr>
+        <tr>
+          <td><input name="metricSize5" aria-label="Size row 5"></td>
+          <td><input name="metricGrams5" aria-label="Grams row 5"></td>
+          <td><input name="metricFactor5" aria-label="15.4 row 5"></td>
+          <td><input name="metricActualGrains5" aria-label="Actual grains row 5"></td>
+          <td><input name="metricRE5" aria-label="RE row 5"></td>
+          <td><input name="metricNEW5" aria-label="N.E.W. / TNT equivalent row 5"></td>
+        </tr>
+        <tr>
+          <td><input name="metricSize6" aria-label="Size row 6"></td>
+          <td><input name="metricGrams6" aria-label="Grams row 6"></td>
+          <td><input name="metricFactor6" aria-label="15.4 row 6"></td>
+          <td><input name="metricActualGrains6" aria-label="Actual grains row 6"></td>
+          <td><input name="metricRE6" aria-label="RE row 6"></td>
+          <td><input name="metricNEW6" aria-label="N.E.W. / TNT equivalent row 6"></td>
+        </tr>
+      </table>
+
+      <div class="table-caption">MANUAL ENTRY — RECORDED TECHNICAL VALUES (NO AUTOMATIC CALCULATIONS)</div>
+      <table class="paper-table results-table">
+        <tr>
+          <th>ITEM</th>
+          <th>RECORDED VALUE</th>
+          <th>UNIT</th>
+          <th>NOTES</th>
+        </tr>
+        <tr>
+          <td>TNT equivalent</td>
+          <td><input name="tntRecord"></td>
+          <td><input name="tntUnit"></td>
+          <td><input name="tntNotes"></td>
+        </tr>
+        <tr>
+          <td>NEW</td>
+          <td><input name="newRecord"></td>
+          <td><input name="newUnit"></td>
+          <td><input name="newNotes"></td>
+        </tr>
+        <tr>
+          <td>TNT actual</td>
+          <td><input name="actualTntRecord"></td>
+          <td><input name="actualTntUnit"></td>
+          <td><input name="actualTntNotes"></td>
+        </tr>
+        <tr>
+          <td>Safe stacking distance</td>
+          <td><input name="distanceRecord"></td>
+          <td><input name="distanceUnit"></td>
+          <td><input name="distanceNotes"></td>
+        </tr>
+        <tr>
+          <td>Internal pressure</td>
+          <td><input name="pressureRecord"></td>
+          <td><input name="pressureUnit"></td>
+          <td><input name="pressureNotes"></td>
+        </tr>
+      </table>
+
+      <section class="photo-attachments no-print">
+        <div class="photo-head">
+          <strong>PHOTOGRAPHS</strong>
+          <span>Attach images to include them in the printed PDF.</span>
+        </div>
+        <label class="photo-picker">
+          Add pictures
+          <input id="photoFiles" type="file" accept="image/*" multiple>
+        </label>
+        <div id="photoList" class="photo-list"></div>
+      </section>
+
+      <div class="paper-field">
+        <label for="incidentSummary">RESULT:</label>
+        <textarea id="incidentSummary" name="incidentSummary" rows="3" placeholder="Document observed result."></textarea>
+      </div>
+
+      <div class="paper-field">
+        <label for="recommendations">RECOMMENDATION:</label>
+        <textarea id="recommendations" name="recommendations" rows="3" placeholder="Document recommendation / follow-up."></textarea>
+      </div>
+
+      <div class="paper-field">
+        <label for="preparedBy">COMPLETED BY:</label>
+        <input id="preparedBy" name="preparedBy" placeholder="Name / rank">
+      </div>
+
+      <div class="paper-actions no-print">
+        <span id="saveMessage" aria-live="polite">Drafts save automatically on this device.</span>
+        <div>
+          <button type="button" class="btn secondary" id="saveButton">Save report</button>
+          <button type="button" class="btn primary" id="printButtonBottom">Generate PDF</button>
+        </div>
+      </div>
+    </form>
+
+    <!-- UPDATED CALCULATOR PANEL -->
+    <aside class="calculator-panel no-print" id="calculatorPanel" aria-label="Scientific calculator">
+      <button type="button" class="calculator-drag-handle" id="calculatorDragHandle" aria-label="Pull down to close calculator"><span></span></button>
+      <button type="button" class="calculator-tab" id="calculatorToggle" aria-expanded="false" aria-controls="calculatorContent">
+        Calculator <span aria-hidden="true">‹</span>
+      </button>
+
+      <div id="calculatorContent" class="calculator-content">
+        <div class="calculator-head">
+          <div>
+            <span class="eyebrow">QUICK TOOLS</span>
+            <h2>Explosive Calculator</h2>
+          </div>
+        </div>
+
+        <!-- 1. Calculate NEW -->
+        <section class="utility-calc-section">
+          <h3>1. Calculate NEW</h3>
+          <div class="utility-calc-fields">
+            <label>Grains per Foot
+              <input id="grainsPerFoot" type="number" inputmode="decimal" step="any" placeholder="e.g. 50, 100, 200" oninput="calculateAll()">
+            </label>
+            <label>Length
+              <input id="lengthValue" type="number" inputmode="decimal" step="any" placeholder="Enter length" oninput="calculateAll()">
+            </label>
+            <label>Length Unit
+              <select id="lengthUnit" onchange="calculateAll()">
+                <option value="feet">Feet</option>
+                <option value="inches">Inches</option>
+              </select>
+            </label>
+          </div>
+          <div class="utility-calc-result">
+            NEW <strong id="newResult">—</strong> <span>lb TNT</span>
+          </div>
+          <p class="utility-calc-note">Formula: (Grains/ft × Length in ft × 1.66) ÷ 7000</p>
+        </section>
+
+        <!-- 2. MSD -->
+        <section class="utility-calc-section">
+          <h3>2. Minimum Safe Distance (MSD)</h3>
+          <label>K-Factor
+            <select id="kFactor" onchange="calculateAll()">
+              <option value="18">K18 (≈ 4 psi)</option>
+              <option value="24">K24</option>
+              <option value="30" selected>K30 (≈ 1.7 psi)</option>
+              <option value="40">K40</option>
+              <option value="50">K50</option>
+            </select>
+          </label>
+          <div class="utility-calc-result">
+            MSD <strong id="msdResult">—</strong> <span>feet</span>
+          </div>
+          <p class="utility-calc-note">Formula: MSD = K × ∛NEW</p>
+        </section>
+
+        <!-- 3. Room Volume -->
+        <section class="utility-calc-section">
+          <h3>3. Room Volume</h3>
+          <div class="utility-calc-fields">
+            <label>Length (ft)
+              <input id="roomLength" type="number" inputmode="decimal" min="0" step="any" placeholder="Length" oninput="calculateAll()">
+            </label>
+            <label>Width (ft)
+              <input id="roomWidth" type="number" inputmode="decimal" min="0" step="any" placeholder="Width" oninput="calculateAll()">
+            </label>
+            <label>Height (ft)
+              <input id="roomHeight" type="number" inputmode="decimal" min="0" step="any" placeholder="Height" oninput="calculateAll()">
+            </label>
+          </div>
+          <div class="utility-calc-result">
+            Volume <strong id="volumeResult">—</strong> <span>cu. ft.</span>
+          </div>
+        </section>
+
+        <!-- 4. Internal Overpressure PSI -->
+        <section class="utility-calc-section">
+          <h3>4. Internal Overpressure (PSI)</h3>
+          <div class="utility-calc-result">
+            Internal PSI <strong id="psiResult">—</strong> <span>psi</span>
+          </div>
+          <p class="utility-calc-note">
+            Weibull formula:<br>
+            PSI = 2410 × (NEW ÷ Volume)<sup>0.72</sup>
+          </p>
+        </section>
+
+        <p class="calculator-note">Values are calculated live. They are not automatically added to the report.</p>
+      </div>
+    </aside>
+
+    <!-- UPDATED FORMULA REFERENCE PANEL -->
+    <aside class="formula-panel no-print" id="formulaPanel" aria-label="Formula reference">
+      <button type="button" class="formula-tab" id="formulaToggle" aria-expanded="false" aria-controls="formulaContent">
+        Formula Reference <span aria-hidden="true">›</span>
+      </button>
+      <div class="formula-content" id="formulaContent">
+        <section class="formula-reference" aria-labelledby="formulaReferenceTitle">
+          <h3 id="formulaReferenceTitle">Formula Reference</h3>
+          <input id="formulaSearch" type="search" placeholder="Search formulas…" aria-label="Search formula reference">
+          
+          <div id="formulaList" class="formula-list">
+
+            <article data-search="new net explosive weight grains detcord">
+              <b>NEW (from Detcord / Grains)</b>
+              <code>NEW = (Grains per Foot × Length in Feet × 1.66) ÷ 7000</code>
+              <p>
+                Calculates Net Explosive Weight in pounds of TNT equivalent.<br>
+                • Grains per Foot = rating of the detonating cord<br>
+                • Length = total length used (convert inches to feet first)<br>
+                • 1.66 = Relative Effectiveness (RE) factor<br>
+                • 7000 = grains in one pound
+              </p>
+            </article>
+
+            <article data-search="msd minimum safe distance">
+              <b>MSD (General)</b>
+              <code>MSD = K × ∛NEW</code>
+              <p>
+                Minimum Safe Distance formula.<br>
+                • NEW = Net Explosive Weight in pounds TNT equivalent<br>
+                • K = protection factor<br>
+                Result is in feet.
+              </p>
+            </article>
+
+            <article data-search="msd k30">
+              <b>MSD for K30</b>
+              <code>MSD = 30 × ∛NEW</code>
+              <p>
+                Specific formula for K = 30 (approximately 1.7 psi).<br>
+                • NEW = Net Explosive Weight in pounds TNT equivalent<br>
+                Result is in feet.
+              </p>
+            </article>
+
+            <article data-search="msd conversion between k factors">
+              <b>MSD Conversion Between K-Factors</b>
+              <code>MSD₂ = MSD₁ × (K₂ ÷ K₁)</code>
+              <p>
+                Convert an existing MSD from one K-factor to another while keeping the same charge weight.<br>
+                Example: If MSD = 8 ft at K18, then at K30:<br>
+                MSD = 8 × (30 ÷ 18) ≈ 13.33 ft
+              </p>
+            </article>
+
+            <article data-search="room volume cubic feet length width height">
+              <b>Room Volume</b>
+              <code>V = L × W × H</code>
+              <p>
+                Room dimensions multiplied to get volume in cubic feet.<br>
+                All measurements must be entered in feet.
+              </p>
+            </article>
+
+            <article data-search="inch feet conversion">
+              <b>Inch ↔ Feet Conversion</b>
+              <code>Feet = Inches ÷ 12<br>Inches = Feet × 12</code>
+              <p>
+                Convert between inches and feet.<br>
+                Example: 96 inches = 96 ÷ 12 = 8 feet
+              </p>
+            </article>
+
+            <article data-search="psi internal overpressure weibull">
+              <b>PSI (Internal Overpressure)</b>
+              <code>PSI = 2410 × (NEW ÷ V)<sup>0.72</sup></code>
+              <p>
+                Weibull formula for quasi-static internal pressure in a confined space.<br>
+                • NEW = Net Explosive Weight in pounds<br>
+                • V = Room volume in cubic feet<br>
+                Result is in psi.
+              </p>
+            </article>
+
+          </div>
+          <p id="formulaNoResults" class="formula-no-results" hidden>No matching formulas.</p>
+        </section>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<section id="printReport" class="print-report"></section>
+<iframe name="saveFrame" id="saveFrame" class="hidden-frame" title="Save report"></iframe>
+<form id="transportForm" class="hidden-frame" method="post" target="saveFrame">
+  <input name="payload" id="transportPayload">
 </form>
-<aside class="calculator-panel no-print" id="calculatorPanel" aria-label="Scientific calculator"><button type="button" class="calculator-drag-handle" id="calculatorDragHandle" aria-label="Pull down to close calculator"><span></span></button><button type="button" class="calculator-tab" id="calculatorToggle" aria-expanded="false" aria-controls="calculatorContent">Calculator <span aria-hidden="true">‹</span></button><div id="calculatorContent" class="calculator-content">
- <div class="calculator-head"><div><span class="eyebrow">QUICK TOOLS</span><h2>Measurement Calculator</h2></div></div>
- <section class="utility-calc-section">
-  <h3>Room Volume</h3>
-  <p class="utility-calc-note">Calculate the volume of a rectangular room.</p>
-  <div class="utility-calc-fields">
-   <label>Length (ft)<input id="roomLength" type="number" inputmode="decimal" min="0" step="any" placeholder="Length"></label>
-   <label>Width (ft)<input id="roomWidth" type="number" inputmode="decimal" min="0" step="any" placeholder="Width"></label>
-   <label>Height (ft)<input id="roomHeight" type="number" inputmode="decimal" min="0" step="any" placeholder="Height"></label>
-  </div>
-  <div class="utility-calc-result">Volume <strong id="volumeResult">—</strong><span>cu. ft.</span></div>
- </section>
- <section class="utility-calc-section">
-  <h3>Feet ↔ Inches</h3>
-  <label>Enter a measurement
-   <input id="measurementValue" type="number" inputmode="decimal" step="any" placeholder="Enter value">
-  </label>
-  <label>Convert from
-   <select id="measurementUnit"><option value="feet">Feet</option><option value="inches">Inches</option></select>
-  </label>
-  <div class="utility-calc-result">Converted value <strong id="measurementResult">—</strong><span id="measurementUnitResult"></span></div>
- </section>
- <p class="calculator-note">Measurement tools only. Values are not added to reports.</p>
-</div></aside><aside class="formula-panel no-print" id="formulaPanel" aria-label="Formula reference"><button type="button" class="formula-tab" id="formulaToggle" aria-expanded="false" aria-controls="formulaContent">Formula Reference <span aria-hidden="true">›</span></button><div class="formula-content" id="formulaContent"> <section class="formula-reference" aria-labelledby="formulaReferenceTitle">
-  <h3 id="formulaReferenceTitle">Formula Reference</h3>
-  <input id="formulaSearch" type="search" placeholder="Search formulas…" aria-label="Search formula reference">
-  <div id="formulaList" class="formula-list">
-  <article data-search="room volume cubic feet length width height">
-  <b>Room Volume</b>
-  <code>V = L × W × H</code>
-  <p>Room dimensions multiplied to record volume in cubic feet when dimensions are entered in feet.</p>
-</article>
 
-<article data-search="inch feet conversion">
-  <b>Inch ↔ Feet Conversion</b>
-  <code>Feet = Inches ÷ 12<br>Inches = Feet × 12</code>
-  <p>
-    Convert between inches and feet.<br>
-    Example: 96 inches = 96 ÷ 12 = 8 feet
-  </p>
-</article>
+<script src="app.js?v=22"></script>
 
-<article data-search="msd minimum safe distance">
-  <b>MSD (feet)</b>
-  <code>MSD = K × ∛W</code>
-  <p>
-    Minimum Safe Distance formula.<br>
-    • W = Net Explosive Weight (NEW) in pounds TNT equivalent<br>
-    • K = protection factor<br>
-    Result is in feet.
-  </p>
-</article>
+<!-- Calculator Logic -->
+<script>
+  function calculateAll() {
+    // 1. NEW Calculation
+    const grains = parseFloat(document.getElementById("grainsPerFoot").value);
+    let length = parseFloat(document.getElementById("lengthValue").value);
+    const unit = document.getElementById("lengthUnit").value;
 
-<article data-search="msd k30">
-  <b>MSD for K30</b>
-  <code>MSD = 30 × ∛W</code>
-  <p>
-    Specific formula for K = 30 (approximately 1.7 psi).<br>
-    • W = Net Explosive Weight in pounds TNT equivalent<br>
-    Result is in feet.
-  </p>
-</article>
+    let NEW = null;
 
-<article data-search="msd conversion between k factors">
-  <b>MSD Conversion Between K-Factors</b>
-  <code>MSD₂ = MSD₁ × (K₂ ÷ K₁)</code>
-  <p>
-    Convert an existing MSD from one K-factor to another while keeping the same charge weight.<br>
-    Example: If MSD = 8 ft at K18, then at K30:<br>
-    MSD = 8 × (30 ÷ 18) ≈ 13.33 ft
-  </p>
-</article>
+    if (!isNaN(grains) && !isNaN(length) && grains > 0 && length > 0) {
+      if (unit === "inches") {
+        length = length / 12;
+      }
+      // NEW = (grains per foot × length in feet × 1.66) / 7000
+      NEW = (grains * length * 1.66) / 7000;
+      document.getElementById("newResult").textContent = NEW.toFixed(4);
+    } else {
+      document.getElementById("newResult").textContent = "—";
+    }
 
-<article data-search="new net explosive weight">
-  <b>NEW</b>
-  <code>Actual Grains x R.E.(1.66) = (NEW TNT EQUIV)</code>
-  <p>
+    // 2. MSD
+    const K = parseFloat(document.getElementById("kFactor").value);
+    if (NEW !== null && NEW > 0) {
+      const msd = K * Math.cbrt(NEW);
+      document.getElementById("msdResult").textContent = msd.toFixed(2);
+    } else {
+      document.getElementById("msdResult").textContent = "—";
+    }
 
-  </p>
-</article>
+    // 3. Room Volume
+    const L = parseFloat(document.getElementById("roomLength").value);
+    const W = parseFloat(document.getElementById("roomWidth").value);
+    const H = parseFloat(document.getElementById("roomHeight").value);
 
-<article data-search="psi internal overpressure weibull">
-  <b>PSI (Internal Overpressure)</b>
-  <code>PSI = 2410 × (NEW ÷ V)<sup>0.72</sup></code>
-  <p>
-    Weibull formula for quasi-static internal pressure in a confined space.<br>
-    • NEW = Net Explosive Weight in pounds<br>
-    • V = Room volume in cubic feet<br>
-    Result is in psi.
-  </p>
-  </div>
-  <p id="formulaNoResults" class="formula-no-results" hidden>No matching formulas.</p>
- </section>
-</div></aside></div></main>
-<section id="printReport" class="print-report"></section><iframe name="saveFrame" id="saveFrame" class="hidden-frame" title="Save report"></iframe><form id="transportForm" class="hidden-frame" method="post" target="saveFrame"><input name="payload" id="transportPayload"></form><script src="app.js?v=22"></script></body></html>
+    let volume = null;
+    if (!isNaN(L) && !isNaN(W) && !isNaN(H) && L > 0 && W > 0 && H > 0) {
+      volume = L * W * H;
+      document.getElementById("volumeResult").textContent = volume.toFixed(2);
+    } else {
+      document.getElementById("volumeResult").textContent = "—";
+    }
+
+    // 4. Internal PSI
+    if (NEW !== null && NEW > 0 && volume !== null && volume > 0) {
+      const psi = 2410 * Math.pow(NEW / volume, 0.72);
+      document.getElementById("psiResult").textContent = psi.toFixed(2);
+    } else {
+      document.getElementById("psiResult").textContent = "—";
+    }
+  }
+</script>
+
+</body>
+</html>
