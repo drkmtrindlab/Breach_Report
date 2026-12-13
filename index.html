@@ -5,7 +5,7 @@
 <main class="page">
 <section class="page-head no-print"><div><div class="eyebrow">REPORTING WORKSPACE</div><h1>Operations report</h1><p>Document the approved build record, event observations, outcome and review.</p></div><div class="head-actions"><button class="btn secondary" id="newReportButton">New report</button><button class="btn primary" id="printButton">Generate PDF</button></div></section>
 <div class="layout">
-<aside class="sidebar no-print"><div class="side-title"><b>Report history</b><span id="reportCount" class="count">0</span></div><input id="historySearch" type="search" placeholder="Search reports…"><div id="historyList" class="history-list"><p class="empty">No reports loaded.</p></div><div class="side-note">Drafts are saved on this device. Google Sheets sync status appears above.</div></aside>
+<aside class="sidebar no-print compact-history"><div class="side-title"><b>Report history</b><span id="reportCount" class="count">0</span></div><input id="historySearch" type="search" placeholder="Search reports…"><div id="historyList" class="history-list"><p class="empty">No reports loaded.</p></div><div class="side-note">Drafts are saved on this device. Google Sheets sync status appears above.</div></aside>
 <form id="reportForm" class="report original-report" autocomplete="on"><input type="hidden" name="recordId" id="recordId">
 <div class="original-title">BREACH REPORT</div>
 <table class="paper-table top-table">
@@ -33,16 +33,16 @@
 <tr><td><input name="metricRef2" placeholder="Controlled record reference"></td><td><input name="metricVerify2" placeholder="Source / verifier"></td><td><input name="metricNotes2" placeholder="Notes"></td></tr>
 <tr><td><input name="metricRef3" placeholder="Controlled record reference"></td><td><input name="metricVerify3" placeholder="Source / verifier"></td><td><input name="metricNotes3" placeholder="Notes"></td></tr>
 </table>
-<div class="table-caption">CALCULATION / TECHNICAL RESULT REFERENCES</div>
+<div class="table-caption">CALCULATION / TECHNICAL RESULTS</div>
 <table class="paper-table results-table">
-<tr><th>RECORDED RESULT</th><th>VALUE / UNIT AS DOCUMENTED</th><th>APPROVED SOURCE REFERENCE</th><th>VERIFIED BY</th></tr>
-<tr><td>TNT equivalent record</td><td><input name="tntRecord" placeholder="Enter documented value / unit"></td><td><input name="tntSource" placeholder="Source reference"></td><td><input name="tntVerifier" placeholder="Verifier"></td></tr>
-<tr><td>NEW record</td><td><input name="newRecord" placeholder="Enter documented value / unit"></td><td><input name="newSource" placeholder="Source reference"></td><td><input name="newVerifier" placeholder="Verifier"></td></tr>
-<tr><td>Actual TNT record</td><td><input name="actualTntRecord" placeholder="Enter documented value / unit"></td><td><input name="actualTntSource" placeholder="Source reference"></td><td><input name="actualTntVerifier" placeholder="Verifier"></td></tr>
-<tr><td>Safe stacking distance record</td><td><input name="distanceRecord" placeholder="Enter approved recorded result"></td><td><input name="distanceSource" placeholder="Source reference"></td><td><input name="distanceVerifier" placeholder="Verifier"></td></tr>
-<tr><td>Internal pressure record</td><td><input name="pressureRecord" placeholder="Enter approved recorded result"></td><td><input name="pressureSource" placeholder="Source reference"></td><td><input name="pressureVerifier" placeholder="Verifier"></td></tr>
+<tr><th>RECORDED RESULT</th><th>RECORDED VALUE</th><th>NOTES</th></tr>
+<tr><td>TNT equivalent record</td><td><input name="tntRecord" placeholder="Recorded value"></td><td><input name="tntSource" placeholder="Notes"></td></tr>
+<tr><td>NEW record</td><td><input name="newRecord" placeholder="Recorded value"></td><td><input name="newSource" placeholder="Notes"></td></tr>
+<tr><td>Actual TNT record</td><td><input name="actualTntRecord" placeholder="Recorded value"></td><td><input name="actualTntSource" placeholder="Notes"></td></tr>
+<tr><td>Safe stacking distance record</td><td><input name="distanceRecord" placeholder="Recorded value"></td><td><input name="distanceSource" placeholder="Notes"></td></tr>
+<tr><td>Internal pressure record</td><td><input name="pressureRecord" placeholder="Recorded value"></td><td><input name="pressureSource" placeholder="Notes"></td></tr>
 </table>
-<div class="paper-field"><label for="incidentSummary">RESULT:</label><textarea id="incidentSummary" name="incidentSummary" rows="3" placeholder="Document observed result."></textarea></div>
+<section class="photo-attachments no-print"><div class="photo-head"><strong>PHOTOGRAPHS</strong><span>Attach images to include them in the printed PDF.</span></div><label class="photo-picker">Add pictures<input id="photoFiles" type="file" accept="image/*" multiple></label><div id="photoList" class="photo-list"></div></section><div class="paper-field"><label for="incidentSummary">RESULT:</label><textarea id="incidentSummary" name="incidentSummary" rows="3" placeholder="Document observed result."></textarea></div>
 <div class="paper-field"><label for="recommendations">RECOMMENDATION:</label><textarea id="recommendations" name="recommendations" rows="3" placeholder="Document recommendation / follow-up."></textarea></div>
 <div class="paper-field"><label for="preparedBy">COMPLETED BY:</label><input id="preparedBy" name="preparedBy" placeholder="Name / rank"></div>
 <div class="paper-actions no-print"><span id="saveMessage" aria-live="polite">Drafts save automatically on this device.</span><div><button type="button" class="btn secondary" id="saveButton">Save report</button><button type="button" class="btn primary" id="printButtonBottom">Generate PDF</button></div></div>
