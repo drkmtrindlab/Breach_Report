@@ -93,5 +93,24 @@
   <button type="button" data-calc="0" title="Number 0" aria-label="Number 0">0</button><button type="button" data-calc="." title="Decimal point" aria-label="Decimal point">.</button><button type="button" data-calc="ans" title="Previous answer" aria-label="Previous answer">Ans</button><button type="button" data-calc="+" title="Add" aria-label="Add">+</button><button type="button" data-calc="=" title="Calculate result" aria-label="Calculate result" class="calc-equals">=</button>
  </div>
  <p class="calculator-note">Independent calculator. Results are not added to reports.</p>
+ <section class="formula-reference" aria-labelledby="formulaReferenceTitle">
+  <h3 id="formulaReferenceTitle">Formula Reference</h3>
+  <input id="formulaSearch" type="search" placeholder="Search formulas…" aria-label="Search formula reference">
+  <div id="formulaList" class="formula-list">
+   <article data-search="addition sum plus"><b>Addition</b><code>a + b</code><p>Add two values.</p></article>
+   <article data-search="subtraction difference minus"><b>Subtraction</b><code>a − b</code><p>Find the difference between two values.</p></article>
+   <article data-search="multiplication product times"><b>Multiplication</b><code>a × b</code><p>Multiply two values.</p></article>
+   <article data-search="division quotient divide"><b>Division</b><code>a ÷ b</code><p>Divide a value by another nonzero value.</p></article>
+   <article data-search="percentage percent"><b>Percentage</b><code>(part ÷ whole) × 100</code><p>Express a part as a percentage of the whole.</p></article>
+   <article data-search="power exponent square"><b>Power / Square</b><code>a^b · a²</code><p>Raise a value to an exponent; square it with x².</p></article>
+   <article data-search="square root"><b>Square root</b><code>sqrt(a)</code><p>The nonnegative value that multiplied by itself equals a.</p></article>
+   <article data-search="cube root"><b>Cube root</b><code>cbrt(a)</code><p>The value that multiplied by itself three times equals a.</p></article>
+   <article data-search="common logarithm base ten"><b>Common logarithm</b><code>log(a)</code><p>Logarithm with base 10; input must be positive.</p></article>
+   <article data-search="natural logarithm"><b>Natural logarithm</b><code>ln(a)</code><p>Logarithm with base e; input must be positive.</p></article>
+   <article data-search="pi circle constant"><b>Pi</b><code>π ≈ 3.14159265</code><p>Circle constant; available from the π key.</p></article>
+   <article data-search="e euler constant"><b>Euler’s number</b><code>e ≈ 2.71828183</code><p>Mathematical constant; available from the e key.</p></article>
+  </div>
+  <p id="formulaNoResults" class="formula-no-results" hidden>No matching formulas.</p>
+ </section>
 </div></aside></div></main>
 <section id="printReport" class="print-report"></section><iframe name="saveFrame" id="saveFrame" class="hidden-frame" title="Save report"></iframe><form id="transportForm" class="hidden-frame" method="post" target="saveFrame"><input name="payload" id="transportPayload"></form><script src="app.js?v=14"></script></body></html>
