@@ -159,7 +159,40 @@ if(authToken){postAction("whoami").then(x=>enterWorkspace(x.user)).catch(()=>{se
   dragHandle.addEventListener("pointerup",finishDrag);
   dragHandle.addEventListener("pointercancel",finishDrag);
  }
- if(!screen||!keys)return;
+ const volumeInputs=["roomLength","roomWidth","roomHeight"].map(id=>$(id));
+ const volumeOutput=$("volumeResult");
+ const updateVolume=()=>{
+  const values=volumeInputs.map(el=>el?Number(el.value):NaN);
+  if(values.every((v,i)=>Number.isFinite(v)&&v>0)){
+   volumeOutput.textContent=(values[0]*values[1]*values[2]).toLocaleString(undefined,{maximumFractionDigits:2});
+  }else volumeOutput.textContent="—";
+ };
+ volumeInputs.forEach(el=>el?.addEventListener("input",updateVolume));
+ const measurementValue=$("measurementValue"),measurementUnit=$("measurementUnit");
+ const measurementResult=$("measurementResult"),measurementUnitResult=$("measurementUnitResult");
+ const updateMeasurement=()=>{
+  const value=measurementValue?.value===""?NaN:Number(measurementValue?.value);
+  if(!Number.isFinite(value)){measurementResult.textContent="—";measurementUnitResult.textContent="";return}
+  const fromFeet=measurementUnit.value==="feet";
+  const converted=fromFeet?value*12:value/12;
+  measurementResult.textContent=converted.toLocaleString(undefined,{maximumFractionDigits:4});
+  measurementUnitResult.textContent=fromFeet?"inches":"feet";
+ };
+ measurementValue?.addEventListener("input",updateMeasurement);
+ measurementUnit?.addEventListener("change",updateMeasurement);
+ const formulaSearch=$("formulaSearch"),formulaList=$("formulaList"),formulaNoResults=$("formulaNoResults");
+ if(formulaSearch&&formulaList){
+  formulaSearch.addEventListener("input",()=>{
+   const query=formulaSearch.value.trim().toLowerCase();let visible=0;
+   formulaList.querySelectorAll("article").forEach(item=>{
+    const match=!query||item.dataset.search.includes(query)||item.textContent.toLowerCase().includes(query);
+    item.hidden=!match;if(match)visible++;
+   });
+   if(formulaNoResults)formulaNoResults.hidden=visible!==0;
+  });
+ }
+ return;
+
  let lastAnswer=0;
  const setMessage=t=>{message.textContent=t};
  function tokenize(source){
