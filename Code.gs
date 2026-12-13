@@ -86,7 +86,7 @@ function requireAuth_(token){
 }
 function requireAdmin_(u){if(u.role!=="admin")throw Error("Administrator access required.");}
 function tokenKey_(token){return Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,token,Utilities.Charset.UTF_8)).replace(/=+$/,"");}
-function normalizeUsername_(value){const s=String(value||"").trim().toLowerCase();if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(s))throw Error("Enter a valid email address as the username.");return s;}
+function normalizeUsername_(value){const s=String(value||"").trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s))throw Error("Enter a valid email address as the username.");return s;}
 function validatePassword_(p){if(typeof p!=="string"||p.length<12)throw Error("Passwords must be at least 12 characters.");}
 function passwordHash_(password,salt){
   let value=salt+password;
