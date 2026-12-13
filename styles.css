@@ -490,3 +490,7 @@
  .formula-list article b,.formula-list article code{font-size:13px}
  .formula-list article p{font-size:12px}
 }
+
+
+/* Formula reference is opened from the page header beside New report. */
+.formula-tab{display:none!important}
