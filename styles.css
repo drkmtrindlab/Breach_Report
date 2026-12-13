@@ -104,3 +104,35 @@
  .print-paper-table td{height:22px}
  .print-paper-table td input{display:none}
 }
+
+/* Align option controls and their labels as compact horizontal groups */
+.paper-table td .inline-check{
+  display:inline-flex;
+  width:auto;
+  max-width:100%;
+  align-items:center;
+  justify-content:flex-start;
+  gap:5px;
+  margin:0 12px 0 0;
+  white-space:nowrap;
+  vertical-align:middle;
+  line-height:1.35;
+}
+.paper-table td .inline-check input[type="checkbox"],
+.paper-table td .inline-check input[type="radio"]{
+  display:inline-block;
+  width:13px!important;
+  height:13px;
+  min-width:13px;
+  margin:0;
+  padding:0;
+  flex:0 0 13px;
+  accent-color:#222;
+}
+.paper-table td:has(>.inline-check){
+  text-align:left;
+  white-space:normal;
+}
+@media(max-width:700px){
+  .paper-table td .inline-check{margin-right:7px;font-size:9px}
+}
