@@ -35,12 +35,10 @@ function setupInitialAdmin(){
   if(!sh){sh=ss.insertSheet(USERS_SHEET);sh.appendRow(["username","salt","passwordHash","role","active","createdAt","updatedAt"]);sh.setFrozenRows(1);sh.getRange(1,1,1,7).setFontWeight("bold").setBackground("#152536").setFontColor("#fff");}
   const found=findUser_(email);
   if(found&&found.active){ui.alert("The administrator account already exists.");return;}
-  const a=ui.prompt("Create administrator password","Enter a password with at least 12 characters.",ui.ButtonSet.OK_CANCEL);
+  const a=ui.prompt("Create administrator password","Enter a password with at least 12 characters. You will not be asked to confirm it.",ui.ButtonSet.OK_CANCEL);
   if(a.getSelectedButton()!==ui.Button.OK)return;
-  const b=ui.prompt("Confirm administrator password","Enter the same password again.",ui.ButtonSet.OK_CANCEL);
-  if(b.getSelectedButton()!==ui.Button.OK)return;
   const password=a.getResponseText();
-  if(password.length<12||password!==b.getResponseText()){ui.alert("Passwords must match and be at least 12 characters.");return;}
+  if(password.length<12){ui.alert("Password must be at least 12 characters.");return;}
   writeUser_(email,password,"admin",true);
   ui.alert("Administrator account created for "+email+". You can now sign in to Breach Report.");
 }
