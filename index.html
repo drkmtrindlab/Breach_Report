@@ -96,10 +96,70 @@
   <h3 id="formulaReferenceTitle">Formula Reference</h3>
   <input id="formulaSearch" type="search" placeholder="Search formulas…" aria-label="Search formula reference">
   <div id="formulaList" class="formula-list">
-   <article data-search="room volume cubic feet length width height"><b>Room Volume</b><code>L × W × H</code><p>Room dimensions multiplied to record volume in cubic feet when dimensions are entered in feet.</p></article>
-   <article data-search="msd reference"><b>MSD</b><code>Reference only — not calculated</code><p>Placeholder for an approved reference document. No calculation is provided.</p></article>
-   <article data-search="new net explosive weight reference"><b>NEW</b><code>Reference only — not calculated</code><p>Placeholder for a separately maintained reference. No calculation is provided.</p></article>
-   <article data-search="psi pressure reference"><b>PSI</b><code>Pressure unit reference only</code><p>Pressure-related reference label. No pressure equation or result is provided.</p></article>
+  <article data-search="room volume cubic feet length width height">
+  <b>Room Volume</b>
+  <code>V = L × W × H</code>
+  <p>Room dimensions multiplied to record volume in cubic feet when dimensions are entered in feet.</p>
+</article>
+
+<article data-search="inch feet conversion">
+  <b>Inch ↔ Feet Conversion</b>
+  <code>Feet = Inches ÷ 12<br>Inches = Feet × 12</code>
+  <p>
+    Convert between inches and feet.<br>
+    Example: 96 inches = 96 ÷ 12 = 8 feet
+  </p>
+</article>
+
+<article data-search="msd minimum safe distance">
+  <b>MSD (General)</b>
+  <code>MSD = K × ∛W</code>
+  <p>
+    Minimum Safe Distance formula.<br>
+    • W = Net Explosive Weight (NEW) in pounds TNT equivalent<br>
+    • K = protection factor<br>
+    Result is in feet.
+  </p>
+</article>
+
+<article data-search="msd k30">
+  <b>MSD for K30</b>
+  <code>MSD = 30 × ∛W</code>
+  <p>
+    Specific formula for K = 30 (approximately 1.7 psi).<br>
+    • W = Net Explosive Weight in pounds TNT equivalent<br>
+    Result is in feet.
+  </p>
+</article>
+
+<article data-search="msd conversion between k factors">
+  <b>MSD Conversion Between K-Factors</b>
+  <code>MSD₂ = MSD₁ × (K₂ ÷ K₁)</code>
+  <p>
+    Convert an existing MSD from one K-factor to another while keeping the same charge weight.<br>
+    Example: If MSD = 8 ft at K18, then at K30:<br>
+    MSD = 8 × (30 ÷ 18) ≈ 13.33 ft
+  </p>
+</article>
+
+<article data-search="new net explosive weight">
+  <b>NEW</b>
+  <code>Input value (lb TNT equivalent)</code>
+  <p>
+    Net Explosive Weight. This is normally an entered value (not calculated).<br>
+    Convert other explosives to TNT equivalent before using in formulas.
+  </p>
+</article>
+
+<article data-search="psi internal overpressure weibull">
+  <b>PSI (Internal Overpressure)</b>
+  <code>PSI = 2410 × (NEW ÷ V)<sup>0.72</sup></code>
+  <p>
+    Weibull formula for quasi-static internal pressure in a confined space.<br>
+    • NEW = Net Explosive Weight in pounds<br>
+    • V = Room volume in cubic feet<br>
+    Result is in psi.
+  </p>
   </div>
   <p id="formulaNoResults" class="formula-no-results" hidden>No matching formulas.</p>
  </section>
