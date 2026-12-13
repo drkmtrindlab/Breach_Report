@@ -311,3 +311,16 @@
 @media(max-width:1180px){.layout{grid-template-columns:220px minmax(0,1fr)}.calculator-panel{grid-column:2;position:static;max-width:440px;width:100%;justify-self:end}}
 @media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.sidebar{grid-column:1;grid-row:2}.report{grid-column:1;grid-row:1}.calculator-panel{grid-column:1;grid-row:3;justify-self:stretch;max-width:none;position:static}}
 @media(max-width:560px){.calculator-panel{padding:12px}.calculator-keys button{min-height:43px}}
+
+
+/* Calculator tucked into a slide-out tab so the report keeps its full workspace. */
+.layout{grid-template-columns:220px minmax(0,1fr)!important}
+.calculator-panel{position:fixed!important;z-index:50;top:150px;right:0;width:min(330px,calc(100vw - 18px));max-width:none!important;grid-column:auto!important;grid-row:auto!important;justify-self:auto!important;margin:0;border-radius:12px 0 0 12px;padding:12px 12px 12px 48px;transform:translateX(calc(100% - 42px));transition:transform .22s ease;box-shadow:0 8px 28px #15253626}
+.calculator-panel.is-open{transform:translateX(0)}
+.calculator-tab{position:absolute;left:0;top:12px;width:36px;min-height:126px;border:0;border-radius:8px 0 0 8px;background:var(--navy);color:#fff;font:700 11px "DM Sans";letter-spacing:.3px;writing-mode:vertical-rl;transform:rotate(180deg);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
+.calculator-tab span{font-size:18px;line-height:1}
+.calculator-content{min-width:0}
+.calculator-panel:not(.is-open) .calculator-content{visibility:hidden;pointer-events:none}
+.calculator-panel.is-open .calculator-tab span{transform:rotate(180deg)}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)!important}.sidebar,.report{grid-column:auto!important;grid-row:auto!important}.calculator-panel{position:fixed!important;top:110px;right:0;width:min(330px,calc(100vw - 12px));max-width:none!important;justify-self:auto!important}}
+@media(max-width:560px){.calculator-panel{top:100px;padding:10px 10px 10px 46px}.calculator-tab{min-height:116px}}
