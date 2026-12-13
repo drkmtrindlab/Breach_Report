@@ -184,9 +184,9 @@
     font-weight: bold !important;
   }
 
-  .print-clone .top-table tr { height: 22pt !important; }
-  .print-clone .records-table tr { height: 23pt !important; }
-  .print-clone .results-table tr { height: 22pt !important; }
+  .print-clone .top-table tr { height: 19pt !important; }
+  .print-clone .records-table tr { height: 19pt !important; }
+  .print-clone .results-table tr { height: 19pt !important; }
 
   .print-clone .paper-table input:not([type="checkbox"]):not([type="radio"]),
   .print-clone .paper-table select {
@@ -228,7 +228,7 @@
 
   .print-clone .table-caption {
     margin: 0 !important;
-    padding: 4pt !important;
+    padding: 3pt !important;
     border: 1px solid #222 !important;
     background: #e8e8e8 !important;
     font: bold 7pt Arial, sans-serif !important;
@@ -237,7 +237,7 @@
 
   .print-clone .paper-field {
     display: flex !important;
-    min-height: 25pt !important;
+    min-height: 20pt !important;
     margin: 0 !important;
     border: 1px solid #222 !important;
     break-inside: avoid !important;
@@ -259,8 +259,8 @@
     flex: 1 1 auto !important;
     width: 78% !important;
     min-width: 0 !important;
-    min-height: 24pt !important;
-    height: 24pt !important;
+    min-height: 19pt !important;
+    height: 19pt !important;
     margin: 0 !important;
     padding: 4pt !important;
     border: 0 !important;
