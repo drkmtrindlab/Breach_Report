@@ -91,3 +91,76 @@ $("loginForm").addEventListener("submit",async e=>{e.preventDefault();const butt
 $("saveButton").onclick=save;$("printButton").onclick=printReport;$("printButtonBottom").onclick=printReport;$("newReportButton").onclick=()=>{fill();say("New report started.")};$("historySearch").oninput=renderHistory;$("photoFiles").onchange=e=>addPhotos([...e.target.files]);form.addEventListener("input",()=>{validate();clearTimeout(window.autoSaveTimer);window.autoSaveTimer=setTimeout(()=>{const d=read();if(d.reportNumber||d.location||d.incidentSummary){if(!d.recordId){d.recordId="draft-"+Date.now();$("recordId").value=d.recordId}localSave(d);say("Draft saved on this device.")}},700)});form.addEventListener("change",validate);
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;$("installButton").hidden=false});$("installButton").onclick=async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$("installButton").hidden=true};if("serviceWorker"in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("./sw.js").catch(()=>{});
 if(authToken){postAction("whoami").then(x=>enterWorkspace(x.user)).catch(()=>{sessionStorage.removeItem("breachAuthToken");authToken="";$("loginScreen").hidden=false})}
+
+
+/* Standalone scientific calculator — deliberately separate from report calculations. */
+(()=>{
+ const screen=$("calcScreen"),expression=$("calcExpression"),message=$("calcMessage"),keys=$("calculatorKeys"),mode=$("calcMode");
+ if(!screen||!keys)return;
+ let degrees=true,lastAnswer=0;
+ const setMessage=t=>{message.textContent=t};
+ function tokenize(source){
+  const tokens=[];let i=0;
+  while(i<source.length){
+   if(/\s/.test(source[i])){i++;continue}
+   const rest=source.slice(i),number=rest.match(/^(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/i),word=rest.match(/^[a-z]+/i);
+   if(number){tokens.push({type:"number",value:Number(number[0])});i+=number[0].length;continue}
+   if(word){tokens.push({type:"word",value:word[0].toLowerCase()});i+=word[0].length;continue}
+   if("+-*/^()%".includes(source[i])){tokens.push({type:source[i],value:source[i]});i++;continue}
+   throw Error("Unsupported character");
+  }
+  return tokens;
+ }
+ function calculate(source){
+  const t=tokenize(source);let p=0;
+  const peek=()=>t[p],take=()=>t[p++];
+  function primary(){
+   const x=take();if(!x)throw Error("Incomplete expression");
+   if(x.type==="number")return x.value;
+   if(x.type==="("){const v=add();if(take()?.type!==")")throw Error("Missing )");return v}
+   if(x.type==="word"){
+    if(x.value==="pi")return Math.PI;if(x.value==="e")return Math.E;if(x.value==="ans")return lastAnswer;
+    if(take()?.type!=="(")throw Error("Function needs parentheses");
+    const v=add();if(take()?.type!==")")throw Error("Missing )");
+    const angle=degrees?Math.PI/180:1;
+    const f={
+     sin:()=>Math.sin(v*angle),cos:()=>Math.cos(v*angle),tan:()=>Math.tan(v*angle),
+     asin:()=>Math.asin(v)/angle,acos:()=>Math.acos(v)/angle,atan:()=>Math.atan(v)/angle,
+     sqrt:()=>{if(v<0)throw Error("Invalid square root");return Math.sqrt(v)},
+     log:()=>{if(v<=0)throw Error("Log input must be positive");return Math.log10(v)},
+     ln:()=>{if(v<=0)throw Error("Log input must be positive");return Math.log(v)},
+     abs:()=>Math.abs(v),exp:()=>Math.exp(v)
+    };
+    if(!f[x.value])throw Error("Unknown function");return f[x.value]();
+   }
+   throw Error("Check expression");
+  }
+  function power(){let v=primary();if(peek()?.type==="^"){take();v=Math.pow(v,unary())}return v}
+  function unary(){if(peek()?.type==="+"){take();return unary()}if(peek()?.type==="-"){take();return -unary()}return power()}
+  function multiply(){let v=unary();while(["*","/","%"].includes(peek()?.type)){const op=take().type,b=unary();if((op==="/"||op==="%")&&b===0)throw Error("Cannot divide by zero");v=op==="*"?v*b:op==="/"?v/b:v%b}return v}
+  function add(){let v=multiply();while(["+","-"].includes(peek()?.type)){const op=take().type,b=multiply();v=op==="+"?v+b:v-b}return v}
+  if(!t.length)throw Error("Enter a calculation");
+  const result=add();if(p!==t.length)throw Error("Check expression");
+  if(!Number.isFinite(result))throw Error("Result is outside the valid range");
+  return result;
+ }
+ function format(n){return Number(n.toPrecision(12)).toString()}
+ function insert(v){
+  if(v==="clear"){screen.value="";expression.textContent="";setMessage("Ready");screen.focus();return}
+  if(v==="back"){screen.value=screen.value.slice(0,-1);screen.focus();return}
+  if(v==="="){solve();return}
+  if(v==="^2")screen.value+="^2";
+  else if(v==="ans")screen.value+="ans";
+  else screen.value+=v;
+  setMessage("Ready");screen.focus();
+ }
+ function solve(){
+  const raw=screen.value;
+  try{const result=calculate(raw);lastAnswer=result;expression.textContent=raw+" =";screen.value=format(result);setMessage("Calculated")}
+  catch(e){setMessage(e.message||"Unable to calculate")}
+ }
+ keys.addEventListener("click",e=>{const b=e.target.closest("button[data-calc]");if(b)insert(b.dataset.calc)});
+ mode.addEventListener("click",()=>{degrees=!degrees;mode.textContent=degrees?"DEG":"RAD";mode.setAttribute("aria-label",degrees?"Angle mode degrees":"Angle mode radians");setMessage(degrees?"Degrees mode":"Radians mode")});
+ screen.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key==="="){e.preventDefault();solve()}else if(e.key==="Escape"){e.preventDefault();insert("clear")}});
+ screen.addEventListener("input",()=>setMessage("Ready"));
+})();
