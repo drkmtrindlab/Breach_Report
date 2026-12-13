@@ -43,32 +43,28 @@ function printReport(){
    }
  });
  clone.querySelectorAll(".photo-attachments,.paper-actions,.no-print").forEach(el=>el.remove());
- const captions=[...clone.querySelectorAll(".table-caption")];
- const technicalCaption=captions.find(el=>el.textContent.includes("MANUAL ENTRY"));
- if(technicalCaption){
-   const group=document.createElement("section");
-   group.className="print-technical-group";
-   const parent=technicalCaption.parentNode;
-   parent.insertBefore(group,technicalCaption);
-   let node=technicalCaption;
-   while(node){
-     const next=node.nextElementSibling;
-     group.append(node);
-     if(node.classList && node.classList.contains("paper-field") && node.querySelector('[name="preparedBy"]')) break;
-     node=next;
-   }
- }
  root.append(clone);
  if(attachedPhotos.length){
-   const ps=document.createElement("section");ps.className="photo-print-section";
-   const h=document.createElement("div");h.className="table-caption";h.textContent="PHOTOGRAPHS";ps.append(h);
-   const pg=document.createElement("div");pg.className="photo-print-grid";
-   attachedPhotos.forEach(p=>{
-     const figure=document.createElement("figure"),img=document.createElement("img"),cap=document.createElement("figcaption");
-     img.src=p.data;img.alt=p.caption||p.name;cap.textContent=p.caption||p.name;
-     figure.append(img,cap);pg.append(figure);
+   const ps=document.createElement("section");
+   ps.className="photo-print-section";
+   const heading=document.createElement("div");
+   heading.className="table-caption";
+   heading.textContent="PHOTOGRAPHS";
+   ps.append(heading);
+   const grid=document.createElement("div");
+   grid.className="photo-print-grid";
+   attachedPhotos.forEach(photo=>{
+     const figure=document.createElement("figure");
+     const img=document.createElement("img");
+     const caption=document.createElement("figcaption");
+     img.src=photo.data;
+     img.alt=photo.caption||photo.name;
+     caption.textContent=photo.caption||photo.name;
+     figure.append(img,caption);
+     grid.append(figure);
    });
-   ps.append(pg);root.append(ps);
+   ps.append(grid);
+   root.append(ps);
  }
  window.print();
 }
