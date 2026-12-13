@@ -90,3 +90,17 @@
 .photo-print-grid img{width:100%;max-height:3.6in;object-fit:contain}
 .photo-print-grid figcaption{font-size:8pt;margin-top:4px}
 @media print{.photo-attachments{display:none!important}.photo-print-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* Original-form manual-entry table sizing */
+.manual-entry-table th,.manual-entry-table td{padding:3px 4px;text-align:center}
+.manual-entry-table th{font-size:9px}
+.manual-entry-table input{padding:4px 2px;text-align:center;font-size:11px}
+.results-table td:first-child{font-weight:bold}
+.print-paper-table{margin-bottom:0}
+@media print{
+ .print-report{display:block!important}
+ .print-report .pr-head h1{text-align:center;font:bold 13pt Arial;margin:0 0 5px}
+ .print-paper-table th,.print-paper-table td{padding:3px;font-size:7pt}
+ .print-paper-table td{height:22px}
+ .print-paper-table td input{display:none}
+}
