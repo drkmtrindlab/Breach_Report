@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#152536"><meta name="description" content="Breach build and incident reporting"><title>Breach Operations Report</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=25"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#152536"><meta name="description" content="Breach build and incident reporting"><title>Breach Operations Report</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=26"></head>
 <body>
 <section id="loginScreen" class="login-screen"><form id="loginForm" class="login-card"><div class="login-mark">BR</div><div class="eyebrow">SECURE REPORTING WORKSPACE</div><h1>Breach Report</h1><p>Sign in with your department account to continue.</p><label for="loginUsername">Username</label><input id="loginUsername" type="text" autocomplete="username" required><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required><button class="btn primary" type="submit" id="loginSubmit">Sign in</button><div id="loginMessage" role="status" aria-live="polite"></div></form></section>
 <header id="appHeader" class="topbar no-print" hidden><a class="brand" href="#"><span class="brand-mark">BR</span><span><b>Breach Operations</b><small>Build &amp; incident reporting</small></span></a><div class="top-actions"><span id="connectionStatus" class="status-pill">Connecting…</span><button type="button" class="btn ghost" id="logoutButton">Sign out</button><button class="btn ghost" id="installButton" hidden>Install app</button></div></header>
@@ -93,7 +93,8 @@
   <button type="button" data-calc="0" title="Number 0" aria-label="Number 0">0</button><button type="button" data-calc="." title="Decimal point" aria-label="Decimal point">.</button><button type="button" data-calc="ans" title="Previous answer" aria-label="Previous answer">Ans</button><button type="button" data-calc="+" title="Add" aria-label="Add">+</button><button type="button" data-calc="=" title="Calculate result" aria-label="Calculate result" class="calc-equals">=</button>
  </div>
  <p class="calculator-note">Independent calculator. Results are not added to reports.</p>
- <section class="formula-reference" aria-labelledby="formulaReferenceTitle">
+
+</aside><aside class="formula-panel no-print" id="formulaPanel" aria-label="Formula reference"><button type="button" class="formula-tab" id="formulaToggle" aria-expanded="false" aria-controls="formulaContent">Formula Reference <span aria-hidden="true">›</span></button><div class="formula-content" id="formulaContent"> <section class="formula-reference" aria-labelledby="formulaReferenceTitle">
   <h3 id="formulaReferenceTitle">Formula Reference</h3>
   <input id="formulaSearch" type="search" placeholder="Search formulas…" aria-label="Search formula reference">
   <div id="formulaList" class="formula-list">
@@ -113,4 +114,4 @@
   <p id="formulaNoResults" class="formula-no-results" hidden>No matching formulas.</p>
  </section>
 </div></aside></div></main>
-<section id="printReport" class="print-report"></section><iframe name="saveFrame" id="saveFrame" class="hidden-frame" title="Save report"></iframe><form id="transportForm" class="hidden-frame" method="post" target="saveFrame"><input name="payload" id="transportPayload"></form><script src="app.js?v=14"></script></body></html>
+<section id="printReport" class="print-report"></section><iframe name="saveFrame" id="saveFrame" class="hidden-frame" title="Save report"></iframe><form id="transportForm" class="hidden-frame" method="post" target="saveFrame"><input name="payload" id="transportPayload"></form><script src="app.js?v=15"></script></body></html>
