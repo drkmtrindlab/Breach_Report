@@ -461,3 +461,32 @@
  .calculator-drag-handle span{display:block;width:42px;height:5px;border-radius:5px;background:#aebbc4}
  .calculator-panel.is-dragging{transition:none!important}
 }
+
+
+/* Desktop formula drawer: clearer edge tab and protected content area */
+@media(min-width:901px){
+ .formula-panel{
+  width:min(430px,calc(100vw - 24px));
+  padding:16px 66px 16px 18px;
+  transform:translateX(calc(-100% + 58px));
+  max-height:calc(100vh - 150px);
+  top:125px;
+ }
+ .formula-tab{
+  width:50px;
+  min-height:176px;
+  top:16px;
+  font-size:13px;
+  letter-spacing:.45px;
+  border-radius:0 9px 9px 0;
+  background:#176b52;
+  box-shadow:3px 3px 10px #15253624;
+  outline:1px solid #ffffff55;
+  outline-offset:-3px;
+ }
+ .formula-tab span{font-size:19px}
+ .formula-reference h3{font-size:17px}
+ .formula-list article{padding:11px 12px}
+ .formula-list article b,.formula-list article code{font-size:13px}
+ .formula-list article p{font-size:12px}
+}
