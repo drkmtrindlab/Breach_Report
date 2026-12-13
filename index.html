@@ -80,7 +80,7 @@
 <div class="paper-field"><label for="preparedBy">COMPLETED BY:</label><input id="preparedBy" name="preparedBy" placeholder="Name / rank"></div>
 <div class="paper-actions no-print"><span id="saveMessage" aria-live="polite">Drafts save automatically on this device.</span><div><button type="button" class="btn secondary" id="saveButton">Save report</button><button type="button" class="btn primary" id="printButtonBottom">Generate PDF</button></div></div>
 </form>
-<aside class="calculator-panel no-print" aria-label="Scientific calculator">
+<aside class="calculator-panel no-print" id="calculatorPanel" aria-label="Scientific calculator"><button type="button" class="calculator-tab" id="calculatorToggle" aria-expanded="false" aria-controls="calculatorContent">Calculator <span aria-hidden="true">‹</span></button><div id="calculatorContent" class="calculator-content">
  <div class="calculator-head"><div><span class="eyebrow">QUICK TOOLS</span><h2>Scientific calculator</h2></div><button type="button" id="calcMode" class="calc-mode" aria-label="Toggle angle mode">DEG</button></div>
  <div class="calculator-display"><div id="calcExpression" class="calc-expression" aria-live="polite"></div><input id="calcScreen" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Calculator display" placeholder="0"><div id="calcMessage" class="calc-message" aria-live="polite">Ready</div></div>
  <div class="calculator-keys" id="calculatorKeys">
@@ -93,5 +93,5 @@
   <button type="button" data-calc="0">0</button><button type="button" data-calc=".">.</button><button type="button" data-calc="ans">Ans</button><button type="button" data-calc="+">+</button><button type="button" data-calc="=" class="calc-equals">=</button>
  </div>
  <p class="calculator-note">Independent calculator. Results are not added to reports.</p>
-</aside></div></main>
+</div></aside></div></main>
 <section id="printReport" class="print-report"></section><iframe name="saveFrame" id="saveFrame" class="hidden-frame" title="Save report"></iframe><form id="transportForm" class="hidden-frame" method="post" target="saveFrame"><input name="payload" id="transportPayload"></form><script src="app.js?v=14"></script></body></html>
