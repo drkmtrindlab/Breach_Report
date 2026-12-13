@@ -354,3 +354,23 @@
 .formula-list article code{font-size:12px}
 .formula-list article p{font-size:11px}
 .formula-no-results{font-size:12px}
+
+
+/* Compact edge tabs to preserve more of the report viewport */
+.calculator-panel{width:min(270px,calc(100vw - 10px));padding:10px 10px 10px 36px;transform:translateX(calc(100% - 27px))}
+.calculator-tab{width:23px;min-height:94px;top:10px;font-size:9px;gap:5px;border-radius:6px 0 0 6px}
+.calculator-tab span,.formula-tab span{font-size:14px}
+.formula-panel{width:min(320px,calc(100vw - 10px));padding:10px 10px 10px 36px;transform:translateX(calc(-100% + 27px));max-height:calc(100vh - 140px);top:115px}
+.formula-tab{width:23px;min-height:108px;top:10px;font-size:9px;gap:5px}
+.formula-reference h3{font-size:14px;margin-bottom:8px}
+.formula-reference>input{padding:8px;font-size:12px;margin-bottom:8px}
+.formula-list{gap:6px}
+.formula-list article{padding:7px 8px}
+.formula-list article b,.formula-list article code{font-size:11px}
+.formula-list article p{font-size:10px}
+@media(max-width:560px){
+ .calculator-panel{top:105px;width:min(250px,calc(100vw - 8px));padding:9px 9px 9px 34px}
+ .calculator-tab{width:22px;min-height:86px}
+ .formula-panel{top:105px;width:min(290px,calc(100vw - 8px));padding:9px 9px 9px 34px;max-height:calc(100vh - 120px)}
+ .formula-tab{width:22px;min-height:98px}
+}
