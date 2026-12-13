@@ -52,7 +52,7 @@ function doPost(e){
   out.type="BREACH_REPORT_API";
   out.requestId=String(p.requestId||"");
   const payload=JSON.stringify(out).replace(/</g,"\\u003c");
-  return HtmlService.createHtmlOutput("<!doctype html><html><body><script>window.top.postMessage("+payload+",'*');</script></body></html>");
+  return HtmlService.createHtmlOutput("<!doctype html><html><body><script>window.top.postMessage("+payload+",'*');</script></body></html>").setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 function handleAction_(p){
   const action=String(p.action||"");
