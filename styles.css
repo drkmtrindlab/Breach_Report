@@ -335,3 +335,22 @@
 .formula-list article code{font:10px ui-monospace,monospace;color:var(--green)}
 .formula-list article p{grid-column:1/-1;margin:0;color:var(--muted);font-size:9px;line-height:1.4}
 .formula-no-results{font-size:10px;color:var(--muted);margin:8px 2px}
+
+
+/* Independent searchable formula-reference drawer */
+.formula-panel{position:fixed;z-index:51;top:150px;left:0;width:min(390px,calc(100vw - 18px));max-height:calc(100vh - 175px);overflow:auto;background:#fff;border:1px solid var(--line);border-left:0;border-radius:0 12px 12px 0;padding:14px 14px 14px 54px;box-shadow:0 8px 28px #15253626;transform:translateX(calc(-100% + 42px));transition:transform .22s ease}
+.formula-panel.is-open{transform:translateX(0)}
+.formula-tab{position:absolute;right:0;top:12px;width:36px;min-height:150px;border:0;border-radius:0 8px 8px 0;background:var(--green);color:#fff;font:700 11px "DM Sans";letter-spacing:.2px;writing-mode:vertical-rl;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
+.formula-tab span{font-size:18px;line-height:1}
+.formula-content{min-width:0}
+.formula-panel:not(.is-open) .formula-content{visibility:hidden;pointer-events:none}
+.formula-panel.is-open .formula-tab span{transform:rotate(180deg)}
+.formula-reference{margin:0;padding:0;border:0}
+.formula-reference h3{font:700 16px Manrope;margin:0 0 12px;color:var(--navy)}
+.formula-reference>input{width:100%;padding:10px;border:1px solid #dce4e9;border-radius:7px;font:13px "DM Sans";margin-bottom:10px}
+.formula-list{display:grid;gap:8px;max-height:none;overflow:visible}
+.formula-list article{padding:10px;border-radius:8px}
+.formula-list article b{font-size:12px}
+.formula-list article code{font-size:12px}
+.formula-list article p{font-size:11px}
+.formula-no-results{font-size:12px}
