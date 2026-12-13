@@ -4,9 +4,33 @@
 <header class="topbar no-print"><a class="brand" href="#"><span class="brand-mark">BR</span><span><b>Breach Operations</b><small>Build &amp; incident reporting</small></span></a><div class="top-actions"><span id="connectionStatus" class="status-pill">Connecting…</span><button class="btn ghost" id="installButton" hidden>Install app</button></div></header>
 <main class="page">
 <section class="page-head no-print"><div><div class="eyebrow">REPORTING WORKSPACE</div><h1>Operations report</h1><p>Document the approved build record, event observations, outcome and review.</p></div><div class="head-actions"><button class="btn secondary" id="newReportButton">New report</button><button class="btn primary" id="printButton">Generate PDF</button></div></section>
+<section class="dashboard no-print" aria-label="Report dashboard">
+ <div class="dashboard-heading"><div><div class="eyebrow">REPORT OVERVIEW</div><h2>Reporting dashboard</h2></div><span id="dashboardUpdated">Live from saved reports</span></div>
+ <div class="dashboard-stats">
+  <article class="dashboard-stat"><span>Total reports</span><strong id="dashTotal">0</strong></article>
+  <article class="dashboard-stat"><span>This month</span><strong id="dashMonth">0</strong></article>
+  <article class="dashboard-stat"><span>Training</span><strong id="dashTraining">0</strong></article>
+  <article class="dashboard-stat"><span>Operational</span><strong id="dashOperational">0</strong></article>
+  <article class="dashboard-stat attention"><span>Needs review</span><strong id="dashPending">0</strong></article>
+ </div>
+ <div class="dashboard-lower">
+  <div class="dashboard-panel"><h3>Reports by month</h3><div id="monthlyChart" class="monthly-chart"></div></div>
+  <div class="dashboard-panel"><h3>Review status</h3><div id="reviewBreakdown" class="review-breakdown"></div></div>
+ </div>
+</section>
 <div class="layout">
 <aside class="sidebar no-print compact-history"><div class="side-title"><b>Report history</b><span id="reportCount" class="count">0</span></div><input id="historySearch" type="search" placeholder="Search reports…"><div id="historyList" class="history-list"><p class="empty">No reports loaded.</p></div><div class="side-note">Drafts are saved on this device. Google Sheets sync status appears above.</div></aside>
 <form id="reportForm" class="report original-report" autocomplete="on"><input type="hidden" name="recordId" id="recordId">
+<div class="record-tracking no-print">
+ <label>RECORD TYPE
+  <select id="recordTypeSelect"><option value="">Select type</option><option value="Training">Training</option><option value="Operational">Operational</option></select>
+ </label>
+ <label>REVIEW STATUS
+  <select id="reviewStatusSelect"><option value="Pending">Needs review</option><option value="Reviewed">Reviewed</option></select>
+ </label>
+ <input type="hidden" name="recordType" id="recordTypeValue">
+ <input type="hidden" name="reviewStatus" id="reviewStatusValue" value="Pending">
+</div>
 <div class="original-title">BREACH REPORT</div>
 <table class="paper-table top-table">
 <tr><th>SHOT NUMBER:</th><td><input name="reportNumber" required></td><th>DATE BUILT:</th><td><input name="dateBuilt" type="date" required></td><th>DATE USED:</th><td><input name="dateUsed" type="date" required></td></tr>
