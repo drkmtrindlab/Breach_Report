@@ -111,183 +111,123 @@
 /* Final print proportions: expand the report vertically while preserving width */
 
 
-/* Single source of truth for PDF printing. Screen form styles remain unchanged. */
-@media print {
-  @page { size: letter portrait; margin: 0.30in; }
 
-  html, body {
-    margin: 0 !important;
-    padding: 0 !important;
-    background: #fff !important;
-    color: #111 !important;
-    font-family: Arial, sans-serif !important;
-  }
-
-  body > * { visibility: hidden !important; }
-  #printReport, #printReport * { visibility: visible !important; }
-  #printReport {
-    display: block !important;
-    position: absolute !important;
-    left: 0 !important;
-    top: 0 !important;
-    width: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-
-  .print-clone {
-    display: block !important;
-    width: 100% !important;
-    max-width: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    background: #fff !important;
-    color: #111 !important;
-    font: 8pt Arial, sans-serif !important;
-    zoom: 1 !important;
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
-  }
-
-  .print-clone .original-title {
-    display: block !important;
-    margin: 0 !important;
-    padding: 5pt !important;
-    border: 1px solid #222 !important;
-    font: bold 12pt Arial, sans-serif !important;
-    text-align: center !important;
-  }
-
-  .print-clone .paper-table {
-    width: 100% !important;
-    margin: 0 !important;
-    border-collapse: collapse !important;
-    table-layout: fixed !important;
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
-  }
-
-  .print-clone .paper-table th,
-  .print-clone .paper-table td {
-    border: 1px solid #222 !important;
-    padding: 2pt 3pt !important;
-    vertical-align: middle !important;
-    line-height: 1.15 !important;
-    font-size: 7pt !important;
-  }
-
-  .print-clone .paper-table th {
-    background: #eee !important;
-    font-weight: bold !important;
-  }
-
-  .print-clone .top-table tr { height: 15pt !important; }
-  .print-clone .records-table tr { height: 15pt !important; }
-  .print-clone .results-table tr { height: 17pt !important; }
-
-  .print-clone .paper-table input:not([type="checkbox"]):not([type="radio"]),
-  .print-clone .paper-table select {
-    display: block !important;
-    width: 100% !important;
-    height: 16pt !important;
-    min-height: 16pt !important;
-    margin: 0 !important;
-    padding: 1pt 2pt !important;
-    border: 0 !important;
-    outline: 0 !important;
-    box-shadow: none !important;
-    background: transparent !important;
-    color: #111 !important;
-    font: 8pt Arial, sans-serif !important;
-    appearance: none !important;
-  }
-
-  .print-clone .inline-check {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 2pt !important;
-    margin: 0 5pt 0 0 !important;
-    white-space: nowrap !important;
-    font: 7pt Arial, sans-serif !important;
-  }
-
-  .print-clone input[type="checkbox"],
-  .print-clone input[type="radio"] {
-    display: inline-block !important;
-    width: 9pt !important;
-    height: 9pt !important;
-    min-width: 9pt !important;
-    margin: 0 2pt 0 0 !important;
-    padding: 0 !important;
-    vertical-align: middle !important;
-    accent-color: #111 !important;
-  }
-
-  .print-clone .table-caption {
-    margin: 0 !important;
-    padding: 3pt !important;
-    border: 1px solid #222 !important;
-    background: #e8e8e8 !important;
-    font: bold 7pt Arial, sans-serif !important;
-    text-align: center !important;
-  }
-
-  .print-clone .paper-field {
-    display: flex !important;
-    min-height: 18pt !important;
-    margin: 0 !important;
-    border: 1px solid #222 !important;
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
-  }
-
-  .print-clone .paper-field label {
-    display: flex !important;
-    flex: 0 0 22% !important;
-    align-items: center !important;
-    margin: 0 !important;
-    padding: 4pt !important;
-    border-right: 1px solid #222 !important;
-    font: bold 7pt Arial, sans-serif !important;
-  }
-
-  .print-clone .paper-field input,
-  .print-clone .paper-field textarea {
-    flex: 1 1 auto !important;
-    width: 78% !important;
-    min-width: 0 !important;
-    min-height: 17pt !important;
-    height: 17pt !important;
-    margin: 0 !important;
-    padding: 4pt !important;
-    border: 0 !important;
-    background: transparent !important;
-    color: #111 !important;
-    font: 8pt Arial, sans-serif !important;
-    resize: none !important;
-  }
-
-  .print-clone .paper-actions,
-  .print-clone .photo-attachments,
-  .no-print { display: none !important; }
-
-  .photo-print-section {
-    break-before: page !important;
-    page-break-before: always !important;
-  }
+/* Compact report sheet: screen and PDF use the same one-page proportions */
+.original-report{
+  width:8.5in;
+  max-width:calc(100vw - 28px);
+  padding:9px;
+}
+.original-title{padding:5px;font-size:15px}
+.paper-table th,.paper-table td{padding:3px 4px}
+.paper-table th{font-size:9px}
+.paper-table input,.paper-table select{padding:2px;font-size:11px;height:20px}
+.top-table tr{height:22px}
+.records-table tr{height:21px}
+.records-table td{height:21px}
+.table-caption{padding:4px;font-size:10px}
+.paper-field{min-height:27px}
+.paper-field label{padding:5px;font-size:10px}
+.paper-field input,.paper-field textarea{padding:4px;font-size:11px;min-height:26px;height:26px}
+.paper-field textarea{height:30px;min-height:30px}
+.photo-attachments{margin-top:6px}
+@media(max-width:700px){
+ .original-report{width:100%;max-width:100%;padding:5px}
+ .paper-table th{font-size:8px}
+ .paper-table input,.paper-table select{font-size:10px}
 }
 
-  .print-clone .print-technical-group {
-    display: block !important;
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
+/* One-page report, with photographs beginning on page two */
+@media print {
+  @page { size: letter portrait; margin: .25in; }
+  html,body{
+    margin:0!important;padding:0!important;
+    background:#fff!important;color:#111!important;
+    font-family:Arial,sans-serif!important;
   }
-  .print-clone .print-technical-group .table-caption,
-  .print-clone .print-technical-group .results-table,
-  .print-clone .print-technical-group .paper-field {
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
+  body>*{visibility:hidden!important}
+  #printReport,#printReport *{visibility:visible!important}
+  #printReport{
+    display:block!important;position:absolute!important;
+    left:0!important;top:0!important;width:100%!important;
+    margin:0!important;padding:0!important;
   }
+  .print-clone{
+    display:block!important;width:8in!important;max-width:8in!important;
+    margin:0 auto!important;padding:0!important;border:0!important;
+    border-radius:0!important;box-shadow:none!important;
+    background:#fff!important;color:#111!important;
+    font:7pt Arial,sans-serif!important;
+    break-after:page!important;page-break-after:always!important;
+  }
+  .print-clone .original-title{
+    display:block!important;margin:0!important;padding:4pt!important;
+    border:1px solid #222!important;text-align:center!important;
+    font:bold 11pt Arial,sans-serif!important;
+  }
+  .print-clone .paper-table{
+    width:100%!important;margin:0!important;
+    border-collapse:collapse!important;table-layout:fixed!important;
+    break-inside:avoid!important;page-break-inside:avoid!important;
+  }
+  .print-clone .paper-table th,.print-clone .paper-table td{
+    border:1px solid #222!important;padding:2pt 3pt!important;
+    vertical-align:middle!important;line-height:1.05!important;
+    font-size:6.5pt!important;
+  }
+  .print-clone .paper-table th{background:#eee!important;font-weight:bold!important}
+  .print-clone .top-table tr{height:17pt!important}
+  .print-clone .records-table tr{height:17pt!important}
+  .print-clone .results-table tr{height:17pt!important}
+  .print-clone .paper-table input:not([type=checkbox]):not([type=radio]),
+  .print-clone .paper-table select{
+    display:block!important;width:100%!important;height:13pt!important;
+    min-height:13pt!important;margin:0!important;padding:1pt 2pt!important;
+    border:0!important;outline:0!important;box-shadow:none!important;
+    background:transparent!important;color:#111!important;
+    font:7pt Arial,sans-serif!important;appearance:none!important;
+  }
+  .print-clone .inline-check{
+    display:inline-flex!important;align-items:center!important;gap:2pt!important;
+    margin:0 4pt 0 0!important;white-space:nowrap!important;
+    font:6.5pt Arial,sans-serif!important;
+  }
+  .print-clone input[type=checkbox],.print-clone input[type=radio]{
+    display:inline-block!important;width:8pt!important;height:8pt!important;
+    min-width:8pt!important;margin:0 2pt 0 0!important;padding:0!important;
+    vertical-align:middle!important;accent-color:#111!important;
+  }
+  .print-clone .table-caption{
+    margin:0!important;padding:3pt!important;border:1px solid #222!important;
+    background:#e8e8e8!important;text-align:center!important;
+    font:bold 6.5pt Arial,sans-serif!important;
+  }
+  .print-clone .paper-field{
+    display:flex!important;min-height:18pt!important;margin:0!important;
+    border:1px solid #222!important;break-inside:avoid!important;
+    page-break-inside:avoid!important;
+  }
+  .print-clone .paper-field label{
+    display:flex!important;flex:0 0 22%!important;align-items:center!important;
+    margin:0!important;padding:3pt!important;border-right:1px solid #222!important;
+    font:bold 6.5pt Arial,sans-serif!important;
+  }
+  .print-clone .paper-field input,.print-clone .paper-field textarea{
+    flex:1 1 auto!important;width:78%!important;min-width:0!important;
+    min-height:17pt!important;height:17pt!important;margin:0!important;
+    padding:3pt!important;border:0!important;background:transparent!important;
+    color:#111!important;font:7pt Arial,sans-serif!important;resize:none!important;
+  }
+  .print-clone .paper-field textarea{height:21pt!important;min-height:21pt!important}
+  .print-clone .paper-actions,.print-clone .photo-attachments,.no-print{
+    display:none!important;
+  }
+  .photo-print-section{
+    display:block!important;break-before:page!important;page-break-before:always!important;
+    width:8in!important;margin:0 auto!important;
+  }
+  .photo-print-section .table-caption{border:1px solid #222!important}
+  .photo-print-grid{grid-template-columns:repeat(2,1fr)!important;gap:10pt!important}
+  .photo-print-grid figure{break-inside:avoid!important;border:1px solid #aaa!important;padding:5pt!important}
+  .photo-print-grid img{width:100%!important;max-height:3.7in!important;object-fit:contain!important}
+}
