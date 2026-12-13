@@ -253,9 +253,10 @@
 }
 
 
-/* Fine print fit: retain normal readable scale and reclaim only a little height */
+
+/* Print layout: restore generous row height and use more of the page */
 @media print{
-  @page{size:letter portrait;margin:.16in}
+  @page{size:letter portrait;margin:.28in}
   .print-clone{
     zoom:1!important;
     width:100%!important;
@@ -263,14 +264,54 @@
     break-inside:avoid!important;
     page-break-inside:avoid!important;
   }
+  .print-clone .original-title{
+    font-size:13pt!important;
+    padding:5px!important;
+    line-height:1.2!important;
+  }
   .print-clone .paper-table th,
-  .print-clone .paper-table td{padding:1px 3px!important}
-  .print-clone .paper-table td{height:14px!important}
+  .print-clone .paper-table td{
+    padding:3px 5px!important;
+    line-height:1.2!important;
+  }
+  .print-clone .paper-table th{font-size:7.5pt!important}
+  .print-clone .paper-table td{height:22px!important}
+  .print-clone .top-table td{height:23px!important}
   .print-clone .paper-table input:not([type="checkbox"]):not([type="radio"]),
-  .print-clone .paper-table select{height:12px!important;line-height:1!important}
-  .print-clone .table-caption{padding:1px 3px!important}
-  .print-clone .paper-field label{padding:1px 4px!important}
+  .print-clone .paper-table select{
+    height:18px!important;
+    font-size:8pt!important;
+    line-height:1.2!important;
+    padding:2px 4px!important;
+  }
+  .print-clone .inline-check{
+    font-size:7.5pt!important;
+    line-height:1.2!important;
+    margin-right:7px!important;
+  }
+  .print-clone .paper-table input[type="checkbox"],
+  .print-clone .paper-table input[type="radio"]{
+    width:11px!important;height:11px!important;min-width:11px!important;
+  }
+  .print-clone .table-caption{
+    padding:4px 5px!important;
+    font-size:8pt!important;
+    line-height:1.2!important;
+  }
+  .print-clone .paper-field label{
+    padding:4px 6px!important;
+    font-size:7.5pt!important;
+  }
   .print-clone .paper-field input,
-  .print-clone .paper-field textarea{min-height:15px!important;height:15px!important;padding:1px 3px!important}
-  .print-clone .paper-field textarea{height:18px!important;min-height:18px!important}
+  .print-clone .paper-field textarea{
+    min-height:22px!important;
+    height:22px!important;
+    padding:3px 5px!important;
+    font-size:8pt!important;
+    line-height:1.2!important;
+  }
+  .print-clone .paper-field textarea{
+    height:34px!important;
+    min-height:34px!important;
+  }
 }
