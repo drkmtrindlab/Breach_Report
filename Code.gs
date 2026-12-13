@@ -1,26 +1,28 @@
 const SHEET_NAME="Reports";
-const HEADERS=["recordId","reportNumber","dateBuilt","timeBuilt","buildLocation","buildName","preparedBy","team","buildReference","inventoryReference","buildVerification","verifiedBy","buildNotes","dateUsed","timeUsed","location","incidentName","incidentLead","weather","visibility","objective","outcome","incidentSummary","observations","deviations","photos","video","evidenceReference","injuryStatus","propertyDamage","safetyConcerns","notifications","accountability","whatWorked","improvements","recommendations","preparedDate","reviewStatus","reviewedBy","reviewDate","reviewComments","updatedAt"];
+const HEADERS=["recordId","reportNumber","dateBuilt","timeBuilt","buildLocation","buildName","preparedBy","team","buildReference","inventoryReference","buildVerification","verifiedBy","buildNotes","calculationResults","calculationSource","calculatedBy","calculationVerification","calculationVerifiedBy","calculationVerifiedDate","dateUsed","timeUsed","location","incidentName","incidentLead","weather","visibility","objective","outcome","incidentSummary","observations","deviations","photos","video","evidenceReference","injuryStatus","propertyDamage","safetyConcerns","notifications","accountability","whatWorked","improvements","recommendations","preparedDate","reviewStatus","reviewedBy","reviewDate","reviewComments","updatedAt"];
 function setup(){
   const ss=SpreadsheetApp.getActiveSpreadsheet();
   let sh=ss.getSheetByName(SHEET_NAME);
-  if(sh&&sh.getLastRow()>0){
-    const width=Math.max(sh.getLastColumn(),HEADERS.length);
-    const existing=sh.getRange(1,1,1,Math.min(sh.getLastColumn(),HEADERS.length)).getDisplayValues()[0];
-    const matches=HEADERS.slice(0,existing.length).every((h,i)=>h===existing[i])&&existing.length===HEADERS.length;
-    if(!matches){
-      const archiveName="Reports_Archive_"+Utilities.formatDate(new Date(),Session.getScriptTimeZone(),"yyyyMMdd_HHmmss");
-      sh.setName(archiveName);
-      sh=null;
-    }
-  }
   if(!sh)sh=ss.insertSheet(SHEET_NAME);
-  if(sh.getMaxColumns()<HEADERS.length)sh.insertColumnsAfter(sh.getMaxColumns(),HEADERS.length-sh.getMaxColumns());
-  if(!sh.getLastRow()){
+  const lastCol=sh.getLastColumn();
+  const existing=lastCol?sh.getRange(1,1,1,lastCol).getDisplayValues()[0].filter(String):[];
+  if(!existing.length){
+    if(sh.getMaxColumns()<HEADERS.length)sh.insertColumnsAfter(sh.getMaxColumns(),HEADERS.length-sh.getMaxColumns());
     sh.getRange(1,1,1,HEADERS.length).setValues([HEADERS]);
     sh.setFrozenRows(1);
     sh.getRange(1,1,1,HEADERS.length).setFontWeight("bold").setBackground("#152536").setFontColor("#fff");
     sh.autoResizeColumns(1,HEADERS.length);
+    return;
   }
+  const missing=HEADERS.filter(h=>!existing.includes(h));
+  if(missing.length){
+    const firstNew=sh.getLastColumn()+1;
+    if(sh.getMaxColumns()<firstNew+missing.length-1)sh.insertColumnsAfter(sh.getMaxColumns(),firstNew+missing.length-1-sh.getMaxColumns());
+    sh.getRange(1,firstNew,1,missing.length).setValues([missing]);
+    sh.getRange(1,firstNew,1,missing.length).setFontWeight("bold").setBackground("#152536").setFontColor("#fff");
+    sh.autoResizeColumns(firstNew,missing.length);
+  }
+  sh.setFrozenRows(1);
 }
 function doGet(e){let result;try{if((e.parameter.action||"list")!=="list")throw Error("Unsupported action");result={ok:true,records:listRecords_()}}catch(err){result={ok:false,error:String(err.message||err)}}const cb=String(e.parameter.callback||"");if(cb&&/^[A-Za-z_$][0-9A-Za-z_$]*$/.test(cb))return ContentService.createTextOutput(cb+"("+JSON.stringify(result)+");").setMimeType(ContentService.MimeType.JAVASCRIPT);return ContentService.createTextOutput(JSON.stringify(result)).setMimeType(ContentService.MimeType.JSON)}
 function doPost(e){try{const p=JSON.parse((e.parameter&&e.parameter.payload)||"{}");if(p.action!=="save"||!p.record)throw Error("Invalid save request");saveRecord_(p.record);return HtmlService.createHtmlOutput('<script>parent.postMessage({type:"BREACH_REPORT_SAVE",ok:true},"*");</script>')}catch(err){const msg=JSON.stringify(String(err.message||err));return HtmlService.createHtmlOutput('<script>parent.postMessage({type:"BREACH_REPORT_SAVE",ok:false,error:'+msg+'},"*");</script>')}}
