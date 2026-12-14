@@ -500,7 +500,7 @@
 
 /* Header-launched formula reference: keep the closed drawer completely off-canvas. */
 @media(min-width:561px){
- .formula-panel:not(.is-open){transform:translateX(-100%)!important}
+ .formula-panel:not(.is-open){transform:translateX(100%)!important}
  .formula-panel.is-open{transform:translateX(0)!important}
 }
 
