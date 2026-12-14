@@ -15,6 +15,12 @@
     .utility-calc-section .btn-danger { background:#f44336; color:white; border:none; padding:4px 8px; border-radius:4px; font-size:12px; cursor:pointer; margin-top:6px; }
     .utility-calc-section .btn-secondary { background:#e0e0e0; border:none; padding:6px 10px; border-radius:4px; font-size:13px; cursor:pointer; margin-top:6px; }
     body.dark-calc .utility-calc-section .row { background:#2a2a2a; border-color:#444; color:#eee; }
+    .incident-number-block{display:grid;grid-template-columns:220px 1fr;border:1px solid #222;margin-bottom:0}
+    .incident-number-block label{font:bold 11px Arial,sans-serif;padding:8px;background:#f2f2f2;border-right:1px solid #222}
+    .incident-number-block input{border:0;padding:8px;font:13px Arial,sans-serif;width:100%}
+    .admin-unit-row{display:flex;gap:8px;align-items:end;margin-top:12px}
+    .admin-unit-row label{flex:1;font-size:10px;font-weight:800;color:#536170}
+    .admin-unit-row input{width:100%;margin-top:6px;border:1px solid #d9e0e6;border-radius:7px;padding:8px 10px;font:13px "DM Sans",Arial,sans-serif}
   </style>
 </head>
 <body>
@@ -37,7 +43,7 @@
 <header id="appHeader" class="topbar no-print" hidden>
   <a class="brand" href="#">
     <span class="brand-mark">BR</span>
-    <span><b>Breach Operations</b><small>Build & incident reporting</small></span>
+    <span><b id="brandTitle">Breach Operations</b><small id="brandSubtitle">Build & incident reporting</small></span>
   </a>
   <div class="top-actions">
     <span id="connectionStatus" class="status-pill">Connecting…</span>
@@ -49,8 +55,8 @@
 <main id="appMain" class="page" hidden>
   <section class="page-head no-print">
     <div>
-      <div class="eyebrow">REPORTING WORKSPACE</div>
-      <h1>Operations report</h1>
+      <div class="eyebrow" id="unitEyebrow">REPORTING WORKSPACE</div>
+      <h1 id="workspaceTitle">Operations report</h1>
       <p>Document the approved build record, event observations, outcome and review.</p>
     </div>
     <div class="head-actions">
@@ -87,6 +93,12 @@
         </div>
       </div>
       <div id="userList" class="user-list"></div>
+      <div class="admin-unit-row">
+        <label>UNIT NAME
+          <input id="unitNameInput" type="text" placeholder="Enter unit name" autocomplete="organization">
+        </label>
+        <button type="button" class="btn secondary" id="saveUnitName">Save unit name</button>
+      </div>
     </div>
     <div class="dashboard-lower">
       <div class="dashboard-panel">
@@ -134,7 +146,11 @@
         <input type="hidden" name="reviewStatus" id="reviewStatusValue" value="Pending">
       </div>
 
-      <div class="original-title">BREACH REPORT</div>
+      <div class="incident-number-block">
+        <label for="incidentReportNumber">INCIDENT REPORT NUMBER</label>
+        <input id="incidentReportNumber" name="incidentReportNumber" placeholder="Incident report number">
+      </div>
+      <div class="original-title" id="reportTitle">BREACH REPORT</div>
 
       <table class="paper-table top-table">
         <tr>
@@ -848,6 +864,48 @@ Internal PSI: ${document.getElementById("psiResult").textContent} psi`;
   addDetcordRow();
   addMetricRow();
   loadPresetList();
+
+  function applyUnitName(name) {
+    const unit = (name || "").trim();
+    const workspace = document.getElementById("workspaceTitle");
+    const eyebrow = document.getElementById("unitEyebrow");
+    const reportTitle = document.getElementById("reportTitle");
+    const brandTitle = document.getElementById("brandTitle");
+    const brandSubtitle = document.getElementById("brandSubtitle");
+    if (workspace) workspace.textContent = unit ? unit : "Operations report";
+    if (eyebrow) eyebrow.textContent = unit ? unit.toUpperCase() : "REPORTING WORKSPACE";
+    if (reportTitle) reportTitle.textContent = (unit ? unit.toUpperCase() + " " : "") + "BREACH REPORT";
+    if (brandTitle) brandTitle.textContent = unit ? unit : "Breach Operations";
+    if (brandSubtitle) brandSubtitle.textContent = unit ? unit + " Breach Report" : "Build & incident reporting";
+    document.title = unit ? unit + " Breach Report" : "Breach Operations Report";
+  }
+
+  const savedUnit = localStorage.getItem("unitName") || "";
+  const unitInput = document.getElementById("unitNameInput");
+  if (unitInput) unitInput.value = savedUnit;
+  applyUnitName(savedUnit);
+
+  const saveUnitBtn = document.getElementById("saveUnitName");
+  if (saveUnitBtn) {
+    saveUnitBtn.addEventListener("click", function () {
+      const value = (unitInput && unitInput.value || "").trim();
+      localStorage.setItem("unitName", value);
+      applyUnitName(value);
+    });
+  }
+
+  document.addEventListener("pointerdown", function (event) {
+    ["calculatorPanel", "formulaPanel"].forEach(function (id) {
+      const panel = document.getElementById(id);
+      if (!panel || !panel.classList.contains("is-open")) return;
+      const launchId = id === "calculatorPanel" ? "calculatorLaunch" : "formulaLaunch";
+      const launch = document.getElementById(launchId);
+      if (panel.contains(event.target) || (launch && launch.contains(event.target))) return;
+      panel.classList.remove("is-open");
+      const toggle = panel.querySelector(id === "calculatorPanel" ? "#calculatorToggle" : "#formulaToggle");
+      if (toggle) toggle.setAttribute("aria-expanded", "false");
+    });
+  });
 </script>
 
 <script>
