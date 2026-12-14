@@ -8,39 +8,13 @@
   <title>Breach Operations Report</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=39">
+  <link rel="stylesheet" href="styles.css?v=40">
   <style>
-    .utility-calc-section .row {
-      background: #f8f8f8;
-      padding: 10px;
-      margin-bottom: 10px;
-      border-radius: 6px;
-      border: 1px solid #ddd;
-    }
-    .utility-calc-section .intermediates {
-      font-size: 12px;
-      color: #333;
-      margin-top: 4px;
-    }
-    .utility-calc-section .btn-danger {
-      background: #f44336;
-      color: white;
-      border: none;
-      padding: 4px 8px;
-      border-radius: 4px;
-      font-size: 12px;
-      cursor: pointer;
-      margin-top: 6px;
-    }
-    .utility-calc-section .btn-secondary {
-      background: #e0e0e0;
-      border: none;
-      padding: 6px 10px;
-      border-radius: 4px;
-      font-size: 13px;
-      cursor: pointer;
-      margin-top: 6px;
-    }
+    .utility-calc-section .row { background:#f8f8f8; padding:10px; margin-bottom:10px; border-radius:6px; border:1px solid #ddd; }
+    .utility-calc-section .intermediates { font-size:12px; color:#333; margin-top:4px; }
+    .utility-calc-section .btn-danger { background:#f44336; color:white; border:none; padding:4px 8px; border-radius:4px; font-size:12px; cursor:pointer; margin-top:6px; }
+    .utility-calc-section .btn-secondary { background:#e0e0e0; border:none; padding:6px 10px; border-radius:4px; font-size:13px; cursor:pointer; margin-top:6px; }
+    body.dark-calc .utility-calc-section .row { background:#2a2a2a; border-color:#444; color:#eee; }
   </style>
 </head>
 <body>
@@ -63,7 +37,7 @@
 <header id="appHeader" class="topbar no-print" hidden>
   <a class="brand" href="#">
     <span class="brand-mark">BR</span>
-    <span><b>Breach Operations</b><small>Build &amp; incident reporting</small></span>
+    <span><b>Breach Operations</b><small>Build & incident reporting</small></span>
   </a>
   <div class="top-actions">
     <span id="connectionStatus" class="status-pill">Connecting…</span>
@@ -244,54 +218,12 @@
           <th>N.E.W.</th>
           <th>TNT EQUIV.</th>
         </tr>
-        <tr>
-          <td><input name="expType1" aria-label="Type row 1"></td>
-          <td><input name="expAmount1" aria-label="Amount row 1"></td>
-          <td><input name="expActualGrain1" aria-label="Actual grain row 1"></td>
-          <td><input name="expRE1" aria-label="RE row 1"></td>
-          <td><input name="expNEW1" aria-label="N.E.W. row 1"></td>
-          <td><input name="expTNTEquiv1" aria-label="TNT equivalent row 1"></td>
-        </tr>
-        <tr>
-          <td><input name="expType2" aria-label="Type row 2"></td>
-          <td><input name="expAmount2" aria-label="Amount row 2"></td>
-          <td><input name="expActualGrain2" aria-label="Actual grain row 2"></td>
-          <td><input name="expRE2" aria-label="RE row 2"></td>
-          <td><input name="expNEW2" aria-label="N.E.W. row 2"></td>
-          <td><input name="expTNTEquiv2" aria-label="TNT equivalent row 2"></td>
-        </tr>
-        <tr>
-          <td><input name="expType3" aria-label="Type row 3"></td>
-          <td><input name="expAmount3" aria-label="Amount row 3"></td>
-          <td><input name="expActualGrain3" aria-label="Actual grain row 3"></td>
-          <td><input name="expRE3" aria-label="RE row 3"></td>
-          <td><input name="expNEW3" aria-label="N.E.W. row 3"></td>
-          <td><input name="expTNTEquiv3" aria-label="TNT equivalent row 3"></td>
-        </tr>
-        <tr>
-          <td><input name="expType4" aria-label="Type row 4"></td>
-          <td><input name="expAmount4" aria-label="Amount row 4"></td>
-          <td><input name="expActualGrain4" aria-label="Actual grain row 4"></td>
-          <td><input name="expRE4" aria-label="RE row 4"></td>
-          <td><input name="expNEW4" aria-label="N.E.W. row 4"></td>
-          <td><input name="expTNTEquiv4" aria-label="TNT equivalent row 4"></td>
-        </tr>
-        <tr>
-          <td><input name="expType5" aria-label="Type row 5"></td>
-          <td><input name="expAmount5" aria-label="Amount row 5"></td>
-          <td><input name="expActualGrain5" aria-label="Actual grain row 5"></td>
-          <td><input name="expRE5" aria-label="RE row 5"></td>
-          <td><input name="expNEW5" aria-label="N.E.W. row 5"></td>
-          <td><input name="expTNTEquiv5" aria-label="TNT equivalent row 5"></td>
-        </tr>
-        <tr>
-          <td><input name="expType6" aria-label="Type row 6"></td>
-          <td><input name="expAmount6" aria-label="Amount row 6"></td>
-          <td><input name="expActualGrain6" aria-label="Actual grain row 6"></td>
-          <td><input name="expRE6" aria-label="RE row 6"></td>
-          <td><input name="expNEW6" aria-label="N.E.W. row 6"></td>
-          <td><input name="expTNTEquiv6" aria-label="TNT equivalent row 6"></td>
-        </tr>
+        <tr><td><input name="expType1"></td><td><input name="expAmount1"></td><td><input name="expActualGrain1"></td><td><input name="expRE1"></td><td><input name="expNEW1"></td><td><input name="expTNTEquiv1"></td></tr>
+        <tr><td><input name="expType2"></td><td><input name="expAmount2"></td><td><input name="expActualGrain2"></td><td><input name="expRE2"></td><td><input name="expNEW2"></td><td><input name="expTNTEquiv2"></td></tr>
+        <tr><td><input name="expType3"></td><td><input name="expAmount3"></td><td><input name="expActualGrain3"></td><td><input name="expRE3"></td><td><input name="expNEW3"></td><td><input name="expTNTEquiv3"></td></tr>
+        <tr><td><input name="expType4"></td><td><input name="expAmount4"></td><td><input name="expActualGrain4"></td><td><input name="expRE4"></td><td><input name="expNEW4"></td><td><input name="expTNTEquiv4"></td></tr>
+        <tr><td><input name="expType5"></td><td><input name="expAmount5"></td><td><input name="expActualGrain5"></td><td><input name="expRE5"></td><td><input name="expNEW5"></td><td><input name="expTNTEquiv5"></td></tr>
+        <tr><td><input name="expType6"></td><td><input name="expAmount6"></td><td><input name="expActualGrain6"></td><td><input name="expRE6"></td><td><input name="expNEW6"></td><td><input name="expTNTEquiv6"></td></tr>
       </table>
 
       <div class="table-caption">CALCULATING METRIC EXPLOSIVES - PRIMASHEET OR SLIP ON BOOSTERS</div>
@@ -304,54 +236,12 @@
           <th>RE</th>
           <th>N.E.W. / TNT EQUIV.</th>
         </tr>
-        <tr>
-          <td><input name="metricSize1" aria-label="Size row 1"></td>
-          <td><input name="metricGrams1" aria-label="Grams row 1"></td>
-          <td><input name="metricFactor1" aria-label="15.4 row 1"></td>
-          <td><input name="metricActualGrains1" aria-label="Actual grains row 1"></td>
-          <td><input name="metricRE1" aria-label="RE row 1"></td>
-          <td><input name="metricNEW1" aria-label="N.E.W. / TNT equivalent row 1"></td>
-        </tr>
-        <tr>
-          <td><input name="metricSize2" aria-label="Size row 2"></td>
-          <td><input name="metricGrams2" aria-label="Grams row 2"></td>
-          <td><input name="metricFactor2" aria-label="15.4 row 2"></td>
-          <td><input name="metricActualGrains2" aria-label="Actual grains row 2"></td>
-          <td><input name="metricRE2" aria-label="RE row 2"></td>
-          <td><input name="metricNEW2" aria-label="N.E.W. / TNT equivalent row 2"></td>
-        </tr>
-        <tr>
-          <td><input name="metricSize3" aria-label="Size row 3"></td>
-          <td><input name="metricGrams3" aria-label="Grams row 3"></td>
-          <td><input name="metricFactor3" aria-label="15.4 row 3"></td>
-          <td><input name="metricActualGrains3" aria-label="Actual grains row 3"></td>
-          <td><input name="metricRE3" aria-label="RE row 3"></td>
-          <td><input name="metricNEW3" aria-label="N.E.W. / TNT equivalent row 3"></td>
-        </tr>
-        <tr>
-          <td><input name="metricSize4" aria-label="Size row 4"></td>
-          <td><input name="metricGrams4" aria-label="Grams row 4"></td>
-          <td><input name="metricFactor4" aria-label="15.4 row 4"></td>
-          <td><input name="metricActualGrains4" aria-label="Actual grains row 4"></td>
-          <td><input name="metricRE4" aria-label="RE row 4"></td>
-          <td><input name="metricNEW4" aria-label="N.E.W. / TNT equivalent row 4"></td>
-        </tr>
-        <tr>
-          <td><input name="metricSize5" aria-label="Size row 5"></td>
-          <td><input name="metricGrams5" aria-label="Grams row 5"></td>
-          <td><input name="metricFactor5" aria-label="15.4 row 5"></td>
-          <td><input name="metricActualGrains5" aria-label="Actual grains row 5"></td>
-          <td><input name="metricRE5" aria-label="RE row 5"></td>
-          <td><input name="metricNEW5" aria-label="N.E.W. / TNT equivalent row 5"></td>
-        </tr>
-        <tr>
-          <td><input name="metricSize6" aria-label="Size row 6"></td>
-          <td><input name="metricGrams6" aria-label="Grams row 6"></td>
-          <td><input name="metricFactor6" aria-label="15.4 row 6"></td>
-          <td><input name="metricActualGrains6" aria-label="Actual grains row 6"></td>
-          <td><input name="metricRE6" aria-label="RE row 6"></td>
-          <td><input name="metricNEW6" aria-label="N.E.W. / TNT equivalent row 6"></td>
-        </tr>
+        <tr><td><input name="metricSize1"></td><td><input name="metricGrams1"></td><td><input name="metricFactor1"></td><td><input name="metricActualGrains1"></td><td><input name="metricRE1"></td><td><input name="metricNEW1"></td></tr>
+        <tr><td><input name="metricSize2"></td><td><input name="metricGrams2"></td><td><input name="metricFactor2"></td><td><input name="metricActualGrains2"></td><td><input name="metricRE2"></td><td><input name="metricNEW2"></td></tr>
+        <tr><td><input name="metricSize3"></td><td><input name="metricGrams3"></td><td><input name="metricFactor3"></td><td><input name="metricActualGrains3"></td><td><input name="metricRE3"></td><td><input name="metricNEW3"></td></tr>
+        <tr><td><input name="metricSize4"></td><td><input name="metricGrams4"></td><td><input name="metricFactor4"></td><td><input name="metricActualGrains4"></td><td><input name="metricRE4"></td><td><input name="metricNEW4"></td></tr>
+        <tr><td><input name="metricSize5"></td><td><input name="metricGrams5"></td><td><input name="metricFactor5"></td><td><input name="metricActualGrains5"></td><td><input name="metricRE5"></td><td><input name="metricNEW5"></td></tr>
+        <tr><td><input name="metricSize6"></td><td><input name="metricGrams6"></td><td><input name="metricFactor6"></td><td><input name="metricActualGrains6"></td><td><input name="metricRE6"></td><td><input name="metricNEW6"></td></tr>
       </table>
 
       <div class="table-caption">MANUAL ENTRY — RECORDED TECHNICAL VALUES (NO AUTOMATIC CALCULATIONS)</div>
@@ -362,36 +252,11 @@
           <th>UNIT</th>
           <th>NOTES</th>
         </tr>
-        <tr>
-          <td>TNT equivalent</td>
-          <td><input name="tntRecord"></td>
-          <td><input name="tntUnit"></td>
-          <td><input name="tntNotes"></td>
-        </tr>
-        <tr>
-          <td>NEW</td>
-          <td><input name="newRecord"></td>
-          <td><input name="newUnit"></td>
-          <td><input name="newNotes"></td>
-        </tr>
-        <tr>
-          <td>TNT actual</td>
-          <td><input name="actualTntRecord"></td>
-          <td><input name="actualTntUnit"></td>
-          <td><input name="actualTntNotes"></td>
-        </tr>
-        <tr>
-          <td>Safe stacking distance</td>
-          <td><input name="distanceRecord"></td>
-          <td><input name="distanceUnit"></td>
-          <td><input name="distanceNotes"></td>
-        </tr>
-        <tr>
-          <td>Internal pressure</td>
-          <td><input name="pressureRecord"></td>
-          <td><input name="pressureUnit"></td>
-          <td><input name="pressureNotes"></td>
-        </tr>
+        <tr><td>TNT equivalent</td><td><input name="tntRecord"></td><td><input name="tntUnit"></td><td><input name="tntNotes"></td></tr>
+        <tr><td>NEW</td><td><input name="newRecord"></td><td><input name="newUnit"></td><td><input name="newNotes"></td></tr>
+        <tr><td>TNT actual</td><td><input name="actualTntRecord"></td><td><input name="actualTntUnit"></td><td><input name="actualTntNotes"></td></tr>
+        <tr><td>Safe stacking distance</td><td><input name="distanceRecord"></td><td><input name="distanceUnit"></td><td><input name="distanceNotes"></td></tr>
+        <tr><td>Internal pressure</td><td><input name="pressureRecord"></td><td><input name="pressureUnit"></td><td><input name="pressureNotes"></td></tr>
       </table>
 
       <section class="photo-attachments no-print">
@@ -443,6 +308,11 @@
             <span class="eyebrow">QUICK TOOLS</span>
             <h2>Explosive Calculator</h2>
           </div>
+          <div>
+            <button type="button" class="btn secondary" style="padding:6px 10px;font-size:11px;" onclick="toggleDarkMode()">Dark</button>
+            <button type="button" class="btn secondary" style="padding:6px 10px;font-size:11px;" onclick="copyResults()">Copy</button>
+            <button type="button" class="btn secondary" style="padding:6px 10px;font-size:11px;background:#f44336;color:#fff;" onclick="clearAll()">Clear</button>
+          </div>
         </div>
 
         <section class="utility-calc-section">
@@ -450,9 +320,7 @@
           <p class="utility-calc-note">Grain loading × length → Actual Grains → NEW (×1.66)</p>
           <div id="detcordRows"></div>
           <button type="button" class="btn-secondary" onclick="addDetcordRow()">+ Add Amount</button>
-          <div class="utility-calc-result">
-            Detcord NEW Sum: <strong id="detcordSum">0.0000</strong> lb TNT
-          </div>
+          <div class="utility-calc-result">Detcord NEW Sum: <strong id="detcordSum">0.0000</strong> lb TNT</div>
         </section>
 
         <section class="utility-calc-section">
@@ -460,22 +328,14 @@
           <p class="utility-calc-note">L × W × gm/in² → Grams → Actual Grains (×15.432) → NEW (×1.66)</p>
           <div id="metricRows"></div>
           <button type="button" class="btn-secondary" onclick="addMetricRow()">+ Add Metric Charge</button>
-          <div class="utility-calc-result">
-            Metric NEW Sum: <strong id="metricSum">0.0000</strong> lb TNT
-          </div>
+          <div class="utility-calc-result">Metric NEW Sum: <strong id="metricSum">0.0000</strong> lb TNT</div>
         </section>
 
         <section class="utility-calc-section">
           <h3>3. Total NEW</h3>
-          <div class="utility-calc-result">
-            Total NEW: <strong id="totalNewLbs">0.0000</strong> lb TNT
-          </div>
-          <div class="utility-calc-result">
-            Total NEW: <strong id="totalNewOz">0.00</strong> oz TNT
-          </div>
-          <div class="utility-calc-result">
-            Total NEW Grains: <strong id="totalNewGrains">0.00</strong>
-          </div>
+          <div class="utility-calc-result">Total NEW: <strong id="totalNewLbs">0.0000</strong> lb TNT</div>
+          <div class="utility-calc-result">Total NEW: <strong id="totalNewOz">0.00</strong> oz TNT</div>
+          <div class="utility-calc-result">Total NEW Grains: <strong id="totalNewGrains">0.00</strong></div>
         </section>
 
         <section class="utility-calc-section">
@@ -489,9 +349,7 @@
               <option value="50">K50</option>
             </select>
           </label>
-          <div class="utility-calc-result">
-            MSD <strong id="msdResult">—</strong> feet
-          </div>
+          <div class="utility-calc-result">MSD <strong id="msdResult">—</strong> feet</div>
         </section>
 
         <section class="utility-calc-section">
@@ -501,9 +359,7 @@
             <label>Width (ft)<input id="roomWidth" type="number" step="any" oninput="calculateAll()"></label>
             <label>Height (ft)<input id="roomHeight" type="number" step="any" oninput="calculateAll()"></label>
           </div>
-          <div class="utility-calc-result">
-            Volume <strong id="volumeResult">—</strong> cu. ft.
-          </div>
+          <div class="utility-calc-result">Volume <strong id="volumeResult">—</strong> cu. ft.</div>
         </section>
 
         <section class="utility-calc-section">
@@ -515,14 +371,37 @@
           <p class="utility-calc-note">PSI = 2410 × (Total NEW ÷ Volume)<sup>0.72</sup></p>
           <p class="utility-calc-note">
             <strong>Thresholds (screening):</strong><br>
-            &lt; 1 psi — Low<br>
+            < 1 psi — Low<br>
             1–2.3 psi — Caution (DESR ~2.3 psi)<br>
             2.3–4 psi — Elevated (BOP concern)<br>
-            &gt; 4 psi — High Risk
+            > 4 psi — High Risk
           </p>
         </section>
 
-        <p class="calculator-note">Values are calculated live. They are not automatically added to the report.</p>
+        <section class="utility-calc-section">
+          <h3>Presets</h3>
+          <div style="display:flex;gap:6px;margin-bottom:8px;">
+            <input id="presetName" type="text" placeholder="Preset name" style="flex:1;padding:6px;font-size:12px;">
+            <button type="button" class="btn-secondary" onclick="savePreset()">Save</button>
+          </div>
+          <label>Load Preset
+            <select id="presetSelect" onchange="loadPreset()">
+              <option value="">— Select —</option>
+            </select>
+          </label>
+          <div style="margin-top:6px;">
+            <button type="button" class="btn-secondary" onclick="exportPresets()">Export</button>
+            <button type="button" class="btn-secondary" onclick="document.getElementById('importFile').click()">Import</button>
+            <input type="file" id="importFile" accept=".json" style="display:none" onchange="importPresets(event)">
+            <button type="button" class="btn-danger" onclick="deletePreset()">Delete</button>
+          </div>
+        </section>
+
+        <div style="text-align:center;margin:12px 0;">
+          <button type="button" class="btn primary" style="width:100%;padding:10px;" onclick="printCalculatorSummary()">Generate Printable Summary</button>
+        </div>
+
+        <p class="calculator-note">Values are calculated live. They are not automatically added to the report.<br>© Michael South Dynamics. All rights reserved.</p>
       </div>
     </aside>
 
@@ -535,81 +414,22 @@
         <section class="formula-reference" aria-labelledby="formulaReferenceTitle">
           <h3 id="formulaReferenceTitle">Formula Reference</h3>
           <input id="formulaSearch" type="search" placeholder="Search formulas…" aria-label="Search formula reference">
-          
           <div id="formulaList" class="formula-list">
-
             <article data-search="new net explosive weight grains detcord">
               <b>NEW (from Detcord / Grains)</b>
               <code>NEW = (Grains per Foot × Length in Feet × 1.66) ÷ 7000</code>
-              <p>
-                Calculates Net Explosive Weight in pounds of TNT equivalent.<br>
-                • Grains per Foot = rating of the detonating cord<br>
-                • Length = total length used (convert inches to feet first)<br>
-                • 1.66 = Relative Effectiveness (RE) factor<br>
-                • 7000 = grains in one pound
-              </p>
+              <p>Calculates Net Explosive Weight in pounds of TNT equivalent.</p>
             </article>
-
             <article data-search="msd minimum safe distance">
               <b>MSD (General)</b>
               <code>MSD = K × ∛NEW</code>
-              <p>
-                Minimum Safe Distance formula.<br>
-                • NEW = Net Explosive Weight in pounds TNT equivalent<br>
-                • K = protection factor<br>
-                Result is in feet.
-              </p>
+              <p>Minimum Safe Distance formula. Result is in feet.</p>
             </article>
-
-            <article data-search="msd k30">
-              <b>MSD for K30</b>
-              <code>MSD = 30 × ∛NEW</code>
-              <p>
-                Specific formula for K = 30 (approximately 1.7 psi).<br>
-                • NEW = Net Explosive Weight in pounds TNT equivalent<br>
-                Result is in feet.
-              </p>
-            </article>
-
-            <article data-search="msd conversion between k factors">
-              <b>MSD Conversion Between K-Factors</b>
-              <code>MSD₂ = MSD₁ × (K₂ ÷ K₁)</code>
-              <p>
-                Convert an existing MSD from one K-factor to another while keeping the same charge weight.<br>
-                Example: If MSD = 8 ft at K18, then at K30:<br>
-                MSD = 8 × (30 ÷ 18) ≈ 13.33 ft
-              </p>
-            </article>
-
-            <article data-search="room volume cubic feet length width height">
-              <b>Room Volume</b>
-              <code>V = L × W × H</code>
-              <p>
-                Room dimensions multiplied to get volume in cubic feet.<br>
-                All measurements must be entered in feet.
-              </p>
-            </article>
-
-            <article data-search="inch feet conversion">
-              <b>Inch ↔ Feet Conversion</b>
-              <code>Feet = Inches ÷ 12<br>Inches = Feet × 12</code>
-              <p>
-                Convert between inches and feet.<br>
-                Example: 96 inches = 96 ÷ 12 = 8 feet
-              </p>
-            </article>
-
             <article data-search="psi internal overpressure weibull">
               <b>PSI (Internal Overpressure)</b>
               <code>PSI = 2410 × (NEW ÷ V)<sup>0.72</sup></code>
-              <p>
-                Weibull formula for quasi-static internal pressure in a confined space.<br>
-                • NEW = Net Explosive Weight in pounds<br>
-                • V = Room volume in cubic feet<br>
-                Result is in psi.
-              </p>
+              <p>Weibull formula for quasi-static internal pressure in a confined space.</p>
             </article>
-
           </div>
           <p id="formulaNoResults" class="formula-no-results" hidden>No matching formulas.</p>
         </section>
@@ -626,13 +446,12 @@
 
 <script src="app.js?v=23"></script>
 
-<!-- Advanced Calculator Logic -->
 <script>
   const RE_FACTOR = 1.66;
   const GRAINS_PER_GRAM = 15.432358;
   const GRAINS_PER_LB = 7000;
 
-  function addDetcordRow() {
+  function addDetcordRow(data = {}) {
     const container = document.getElementById("detcordRows");
     const row = document.createElement("div");
     row.className = "row";
@@ -660,10 +479,13 @@
       <button type="button" class="btn-danger" onclick="this.parentElement.remove(); calculateAll();">Remove</button>
     `;
     container.appendChild(row);
+    if (data.grainType) row.querySelector(".grainType").value = data.grainType;
+    if (data.lengthValue) row.querySelector(".lengthValue").value = data.lengthValue;
+    if (data.lengthUnit) row.querySelector(".lengthUnit").value = data.lengthUnit;
     calculateAll();
   }
 
-  function addMetricRow() {
+  function addMetricRow(data = {}) {
     const container = document.getElementById("metricRows");
     const row = document.createElement("div");
     row.className = "row";
@@ -689,6 +511,9 @@
       <button type="button" class="btn-danger" onclick="this.parentElement.remove(); calculateAll();">Remove</button>
     `;
     container.appendChild(row);
+    if (data.metricL) row.querySelector(".metricL").value = data.metricL;
+    if (data.metricW) row.querySelector(".metricW").value = data.metricW;
+    if (data.metricThick) row.querySelector(".metricThick").value = data.metricThick;
     calculateAll();
   }
 
@@ -789,20 +614,188 @@
       }
     } else {
       document.getElementById("psiResult").textContent = "—";
-      if (psiBox) {
-        psiBox.style.background = "";
-        psiBox.style.borderLeftColor = "";
-      }
+      if (psiBox) { psiBox.style.background = ""; psiBox.style.borderLeftColor = ""; }
       if (psiStatus) psiStatus.textContent = "";
     }
   }
 
-  // Initialize with one row of each
+  function printCalculatorSummary() {
+    const totalNew = document.getElementById("totalNewLbs")?.textContent || "—";
+    const totalOz = document.getElementById("totalNewOz")?.textContent || "—";
+    const totalGrains = document.getElementById("totalNewGrains")?.textContent || "—";
+    const msd = document.getElementById("msdResult")?.textContent || "—";
+    const kFactor = document.getElementById("kFactor")?.value || "—";
+    const volume = document.getElementById("volumeResult")?.textContent || "—";
+    const psi = document.getElementById("psiResult")?.textContent || "—";
+    const psiStatus = document.getElementById("psiStatus")?.textContent || "";
+    const now = new Date();
+    const timestamp = now.toLocaleString();
+    const printWindow = window.open("", "_blank");
+    printWindow.document.write(`
+      <!DOCTYPE html><html><head><title>Explosive Calculator Summary</title>
+      <style>body{font-family:Arial,sans-serif;padding:30px;max-width:700px;margin:auto}
+      h1{text-align:center} .timestamp{text-align:center;color:#555;margin-bottom:20px;font-size:14px}
+      table{width:100%;border-collapse:collapse;margin-top:10px}
+      th,td{border:1px solid #333;padding:10px;text-align:left} th{background:#f0f0f0;width:40%}
+      .note{margin-top:25px;font-size:12px;color:#555}</style></head>
+      <body><h1>Explosive Calculator Summary</h1>
+      <div class="timestamp">Generated: ${timestamp}</div>
+      <table>
+        <tr><th>Total NEW</th><td>${totalNew} lb TNT</td></tr>
+        <tr><th>Total NEW</th><td>${totalOz} oz TNT</td></tr>
+        <tr><th>Total NEW Grains</th><td>${totalGrains}</td></tr>
+        <tr><th>K-Factor</th><td>${kFactor}</td></tr>
+        <tr><th>MSD</th><td>${msd} feet</td></tr>
+        <tr><th>Room Volume</th><td>${volume} cu. ft.</td></tr>
+        <tr><th>Internal Overpressure</th><td>${psi} psi ${psiStatus ? "(" + psiStatus + ")" : ""}</td></tr>
+      </table>
+      <p class="note">Generated from Explosive Calculator. Values are estimates for screening purposes only.</p>
+      <script>window.onload=function(){window.print();}<\/script>
+      </body></html>`);
+    printWindow.document.close();
+  }
+
+  function toggleDarkMode() {
+    document.body.classList.toggle("dark-calc");
+    localStorage.setItem("calcDarkMode", document.body.classList.contains("dark-calc"));
+  }
+
+  function copyResults() {
+    const text = `Total NEW: ${document.getElementById("totalNewLbs").textContent} lb TNT
+Total NEW: ${document.getElementById("totalNewOz").textContent} oz TNT
+Total NEW Grains: ${document.getElementById("totalNewGrains").textContent}
+MSD: ${document.getElementById("msdResult").textContent} feet (K${document.getElementById("kFactor").value})
+Volume: ${document.getElementById("volumeResult").textContent} cu. ft.
+Internal PSI: ${document.getElementById("psiResult").textContent} psi`;
+    navigator.clipboard.writeText(text).then(() => alert("Results copied to clipboard"));
+  }
+
+  function clearAll() {
+    if (!confirm("Clear all inputs?")) return;
+    document.getElementById("detcordRows").innerHTML = "";
+    document.getElementById("metricRows").innerHTML = "";
+    document.getElementById("roomLength").value = "";
+    document.getElementById("roomWidth").value = "";
+    document.getElementById("roomHeight").value = "";
+    document.getElementById("kFactor").value = "30";
+    addDetcordRow();
+    addMetricRow();
+    calculateAll();
+  }
+
+  function getCurrentState() {
+    const detcord = [];
+    document.querySelectorAll("#detcordRows .row").forEach(row => {
+      detcord.push({
+        grainType: row.querySelector(".grainType").value,
+        lengthValue: row.querySelector(".lengthValue").value,
+        lengthUnit: row.querySelector(".lengthUnit").value
+      });
+    });
+    const metric = [];
+    document.querySelectorAll("#metricRows .row").forEach(row => {
+      metric.push({
+        metricL: row.querySelector(".metricL").value,
+        metricW: row.querySelector(".metricW").value,
+        metricThick: row.querySelector(".metricThick").value
+      });
+    });
+    return {
+      detcord, metric,
+      kFactor: document.getElementById("kFactor").value,
+      roomLength: document.getElementById("roomLength").value,
+      roomWidth: document.getElementById("roomWidth").value,
+      roomHeight: document.getElementById("roomHeight").value
+    };
+  }
+
+  function savePreset() {
+    const name = document.getElementById("presetName").value.trim();
+    if (!name) return alert("Enter a preset name");
+    const presets = JSON.parse(localStorage.getItem("calcPresets") || "{}");
+    presets[name] = getCurrentState();
+    localStorage.setItem("calcPresets", JSON.stringify(presets));
+    document.getElementById("presetName").value = "";
+    loadPresetList();
+    alert("Preset saved");
+  }
+
+  function loadPresetList() {
+    const select = document.getElementById("presetSelect");
+    const presets = JSON.parse(localStorage.getItem("calcPresets") || "{}");
+    select.innerHTML = '<option value="">— Select —</option>';
+    Object.keys(presets).forEach(name => {
+      const opt = document.createElement("option");
+      opt.value = name;
+      opt.textContent = name;
+      select.appendChild(opt);
+    });
+  }
+
+  function loadPreset() {
+    const name = document.getElementById("presetSelect").value;
+    if (!name) return;
+    const presets = JSON.parse(localStorage.getItem("calcPresets") || "{}");
+    const state = presets[name];
+    if (!state) return;
+    document.getElementById("detcordRows").innerHTML = "";
+    document.getElementById("metricRows").innerHTML = "";
+    state.detcord.forEach(d => addDetcordRow(d));
+    state.metric.forEach(m => addMetricRow(m));
+    document.getElementById("kFactor").value = state.kFactor || "30";
+    document.getElementById("roomLength").value = state.roomLength || "";
+    document.getElementById("roomWidth").value = state.roomWidth || "";
+    document.getElementById("roomHeight").value = state.roomHeight || "";
+    calculateAll();
+  }
+
+  function deletePreset() {
+    const name = document.getElementById("presetSelect").value;
+    if (!name) return;
+    if (!confirm(`Delete preset "${name}"?`)) return;
+    const presets = JSON.parse(localStorage.getItem("calcPresets") || "{}");
+    delete presets[name];
+    localStorage.setItem("calcPresets", JSON.stringify(presets));
+    loadPresetList();
+  }
+
+  function exportPresets() {
+    const presets = localStorage.getItem("calcPresets") || "{}";
+    const blob = new Blob([presets], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "explosive-calculator-presets.json";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function importPresets(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const imported = JSON.parse(e.target.result);
+        const existing = JSON.parse(localStorage.getItem("calcPresets") || "{}");
+        const merged = { ...existing, ...imported };
+        localStorage.setItem("calcPresets", JSON.stringify(merged));
+        loadPresetList();
+        alert("Presets imported successfully");
+      } catch (err) {
+        alert("Invalid presets file");
+      }
+    };
+    reader.readAsText(file);
+    event.target.value = "";
+  }
+
+  if (localStorage.getItem("calcDarkMode") === "true") document.body.classList.add("dark-calc");
   addDetcordRow();
   addMetricRow();
+  loadPresetList();
 </script>
 
-<!-- Service Worker Registration -->
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
