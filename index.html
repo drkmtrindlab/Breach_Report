@@ -245,19 +245,53 @@
         <tr><td><input name="metricSize6"></td><td><input name="metricGrams6"></td><td><input name="metricFactor6"></td><td><input name="metricActualGrains6"></td><td><input name="metricRE6"></td><td><input name="metricNEW6"></td></tr>
       </table>
 
-      <div class="table-caption">MANUAL ENTRY — RECORDED TECHNICAL VALUES (NO AUTOMATIC CALCULATIONS)</div>
+      <div class="table-caption">CALCULATED RESULTS (from Explosive Calculator)</div>
+      <div class="no-print" style="margin:6px 0; text-align:right;">
+        <button type="button" class="btn secondary" onclick="copyCalcToReport()" style="font-size:11px; padding:6px 10px;">Copy results from Calculator</button>
+      </div>
       <table class="paper-table results-table">
         <tr>
           <th>ITEM</th>
-          <th>RECORDED VALUE</th>
+          <th>VALUE</th>
           <th>UNIT</th>
           <th>NOTES</th>
         </tr>
-        <tr><td>TNT equivalent</td><td><input name="tntRecord"></td><td><input name="tntUnit"></td><td><input name="tntNotes"></td></tr>
-        <tr><td>NEW</td><td><input name="newRecord"></td><td><input name="newUnit"></td><td><input name="newNotes"></td></tr>
-        <tr><td>TNT actual</td><td><input name="actualTntRecord"></td><td><input name="actualTntUnit"></td><td><input name="actualTntNotes"></td></tr>
-        <tr><td>Safe stacking distance</td><td><input name="distanceRecord"></td><td><input name="distanceUnit"></td><td><input name="distanceNotes"></td></tr>
-        <tr><td>Internal pressure</td><td><input name="pressureRecord"></td><td><input name="pressureUnit"></td><td><input name="pressureNotes"></td></tr>
+        <tr>
+          <td>Actual Grains</td>
+          <td><input name="actualGrainsRecord" id="actualGrainsRecord"></td>
+          <td><input name="actualGrainsUnit" value="grains"></td>
+          <td><input name="actualGrainsNotes"></td>
+        </tr>
+        <tr>
+          <td>TNT Equiv (lbs)</td>
+          <td><input name="tntLbsRecord" id="tntLbsRecord"></td>
+          <td><input name="tntLbsUnit" value="lb TNT"></td>
+          <td><input name="tntLbsNotes"></td>
+        </tr>
+        <tr>
+          <td>TNT Equiv (oz)</td>
+          <td><input name="tntOzRecord" id="tntOzRecord"></td>
+          <td><input name="tntOzUnit" value="oz TNT"></td>
+          <td><input name="tntOzNotes"></td>
+        </tr>
+        <tr>
+          <td>MSD (K18)</td>
+          <td><input name="msdK18Record" id="msdK18Record"></td>
+          <td><input name="msdK18Unit" value="feet"></td>
+          <td><input name="msdK18Notes"></td>
+        </tr>
+        <tr>
+          <td>MSD (K30)</td>
+          <td><input name="msdK30Record" id="msdK30Record"></td>
+          <td><input name="msdK30Unit" value="feet"></td>
+          <td><input name="msdK30Notes"></td>
+        </tr>
+        <tr>
+          <td>Internal Pressure</td>
+          <td><input name="pressureRecord" id="pressureRecord"></td>
+          <td><input name="pressureUnit" value="psi"></td>
+          <td><input name="pressureNotes"></td>
+        </tr>
       </table>
 
       <section class="photo-attachments no-print">
