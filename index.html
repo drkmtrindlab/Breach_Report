@@ -186,6 +186,7 @@
           <th>FIRING SYSTEM USED:</th>
           <td colspan="5">
             <label class="inline-check"><input type="radio" name="firingSystem" value="SINGLE DIRECT PRIME"> SINGLE DIRECT PRIME</label>
+            <label class="inline-check"><input type="radio" name="firingSystem" value="DUAL DIRECT PRIME"> DUAL DIRECT PRIME</label>
             <label class="inline-check"><input type="radio" name="firingSystem" value="SINGLE RED DEVIL"> SINGLE RED DEVIL</label>
             <label class="inline-check"><input type="radio" name="firingSystem" value="DUAL RED DEVIL"> DUAL RED DEVIL</label>
           </td>
@@ -788,6 +789,25 @@ Internal PSI: ${document.getElementById("psiResult").textContent} psi`;
     };
     reader.readAsText(file);
     event.target.value = "";
+  }
+
+
+  function copyCalcToReport() {
+    const totalNew = document.getElementById("totalNewLbs")?.textContent || "";
+    const totalOz = document.getElementById("totalNewOz")?.textContent || "";
+    const totalGrains = document.getElementById("totalNewGrains")?.textContent || "";
+    const psi = document.getElementById("psiResult")?.textContent || "";
+    const msdK18 = document.getElementById("msdResult") ? 
+      (18 * Math.cbrt(parseFloat(totalNew) || 0)).toFixed(2) : "";
+    const msdK30 = document.getElementById("msdResult")?.textContent || "";
+
+    if (document.getElementById("actualGrainsRecord")) document.getElementById("actualGrainsRecord").value = totalGrains;
+    if (document.getElementById("tntLbsRecord")) document.getElementById("tntLbsRecord").value = totalNew;
+    if (document.getElementById("tntOzRecord")) document.getElementById("tntOzRecord").value = totalOz;
+    if (document.getElementById("msdK18Record")) document.getElementById("msdK18Record").value = msdK18;
+    if (document.getElementById("msdK30Record")) document.getElementById("msdK30Record").value = msdK30;
+    if (document.getElementById("pressureRecord")) document.getElementById("pressureRecord").value = psi;
+    alert("Calculator results copied into the report fields.");
   }
 
   if (localStorage.getItem("calcDarkMode") === "true") document.body.classList.add("dark-calc");
