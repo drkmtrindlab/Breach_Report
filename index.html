@@ -867,6 +867,7 @@ Internal PSI: ${document.getElementById("psiResult").textContent} psi`;
   loadPresetList();
 
   const DEFAULT_UNIT_NAME = "";
+  const UNIT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzONM1temOUwNvBMptBrBAHxlUKR8XfQ1UcFCHuyFyvAxt_OEmPHF150Wc4CI6dZsKDYw/exec";
 
   function currentUnitName() {
     const saved = (localStorage.getItem("unitName") || "").trim();
@@ -897,48 +898,77 @@ Internal PSI: ${document.getElementById("psiResult").textContent} psi`;
     applyUnitName(unit);
   }
 
+  function rememberUnit(unit) {
+    unit = (unit || "").trim();
+    if (!unit) return;
+    localStorage.setItem("unitName", unit);
+    const unitInput = document.getElementById("unitNameInput");
+    if (unitInput) unitInput.value = unit;
+    applyUnitName(unit);
+  }
+
   async function loadUnitFromScript() {
-    if (typeof postAction !== "function") return;
     try {
-      const data = await postAction("getUnit");
-      const unit = (data && data.unitName || "").trim();
-      if (unit) {
-        localStorage.setItem("unitName", unit);
-        const unitInput = document.getElementById("unitNameInput");
-        if (unitInput) unitInput.value = unit;
-        applyUnitName(unit);
-      }
+      const res = await fetch(UNIT_SCRIPT_URL + "?action=getUnit", { cache: "no-store", redirect: "follow" });
+      const data = await res.json();
+      if (data && data.unitName) rememberUnit(data.unitName);
     } catch (err) {
-      console.log("Unit name load failed", err);
+      console.log("Public unit load failed", err);
+    }
+    if (typeof postAction === "function" && sessionStorage.getItem("breachAuthToken")) {
+      try {
+        const data = await postAction("getUnit");
+        if (data && data.unitName) rememberUnit(data.unitName);
+      } catch (err) {
+        console.log("Signed-in unit load failed", err);
+      }
     }
   }
 
+  function hookWorkspaceUnitLoad() {
+    if (typeof enterWorkspace !== "function" || enterWorkspace.__unitHooked) return;
+    const original = enterWorkspace;
+    enterWorkspace = async function (user) {
+      const result = await original(user);
+      refreshUnitName();
+      await loadUnitFromScript();
+      return result;
+    };
+    enterWorkspace.__unitHooked = true;
+  }
+
   refreshUnitName();
+  hookWorkspaceUnitLoad();
   window.addEventListener("load", function () {
     refreshUnitName();
-    setTimeout(loadUnitFromScript, 800);
+    hookWorkspaceUnitLoad();
+    loadUnitFromScript();
   });
-  setTimeout(refreshUnitName, 500);
-  setTimeout(loadUnitFromScript, 2000);
+  setTimeout(hookWorkspaceUnitLoad, 300);
+  setTimeout(loadUnitFromScript, 1000);
+  setTimeout(loadUnitFromScript, 3000);
+  setInterval(function () {
+    const main = document.getElementById("appMain");
+    if (main && !main.hidden) loadUnitFromScript();
+  }, 15000);
 
   const saveUnitBtn = document.getElementById("saveUnitName");
   const unitInput = document.getElementById("unitNameInput");
   if (saveUnitBtn) {
     saveUnitBtn.addEventListener("click", async function () {
       const value = (unitInput && unitInput.value || "").trim();
-      localStorage.setItem("unitName", value);
-      applyUnitName(value);
+      rememberUnit(value);
       if (typeof postAction !== "function") {
-        alert("Saved on this device only.");
+        alert("Saved on this device only. Sign in first so it can save to Apps Script.");
         return;
       }
       saveUnitBtn.disabled = true;
       try {
         const data = await postAction("setUnit", { unitName: value });
-        if (data && data.ok) alert("Unit name saved. Phones will load it after sign-in.");
+        if (data && data.ok) alert("Unit name saved for all phones. Refresh the phone after sign-in.");
         else alert("Saved on this device. Apps Script did not confirm.");
       } catch (err) {
-        alert("Saved on this device. " + (err.message || "Apps Script save failed."));
+        alert("Saved on this device. " + (err.message || "Apps Script save failed. Deploy the new Code.gs first."));
       }
       saveUnitBtn.disabled = false;
     });
