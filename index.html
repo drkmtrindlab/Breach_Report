@@ -25,34 +25,20 @@
 </head>
 <body>
 
-<section id="loginScreen" class="login-screen">
-  <form id="loginForm" class="login-card">
-    <div class="login-mark">BR</div>
-    <div class="eyebrow">SECURE REPORTING WORKSPACE</div>
-    <h1>Breach Report</h1>
-    <p>Sign in with your department account to continue.</p>
-    <label for="loginUsername">Username</label>
-    <input id="loginUsername" type="text" autocomplete="username" required>
-    <label for="loginPassword">Password</label>
-    <input id="loginPassword" type="password" autocomplete="current-password" required>
-    <button class="btn primary" type="submit" id="loginSubmit">Sign in</button>
-    <div id="loginMessage" role="status" aria-live="polite"></div>
-  </form>
-</section>
 
-<header id="appHeader" class="topbar no-print" hidden>
+
+<header id="appHeader" class="topbar no-print">
   <a class="brand" href="#">
     <span class="brand-mark">BR</span>
     <span><b id="brandTitle">Breach Operations</b><small id="brandSubtitle">Build & incident reporting</small></span>
   </a>
   <div class="top-actions">
     <span id="connectionStatus" class="status-pill">Connecting…</span>
-    <button type="button" class="btn ghost" id="logoutButton">Sign out</button>
     <button class="btn ghost" id="installButton" hidden>Install app</button>
   </div>
 </header>
 
-<main id="appMain" class="page" hidden>
+<main id="appMain" class="page">
   <section class="page-head no-print">
     <div>
       <div class="eyebrow" id="unitEyebrow">REPORTING WORKSPACE</div>
@@ -496,7 +482,7 @@
   <input name="payload" id="transportPayload">
 </form>
 
-<script src="app.js?v=23"></script>
+<script src="app.js?v=24-dev-nologin"></script>
 
 <script>
   const RE_FACTOR = 1.66;
